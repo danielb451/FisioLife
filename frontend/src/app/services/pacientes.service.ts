@@ -1,3 +1,4 @@
+import { API_BASE_URL } from '../api.config';
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
@@ -20,7 +21,7 @@ export interface Paciente {
 })
 export class PacientesService {
 
-  private apiUrl = 'http://localhost:3000/api/pacientes';
+  private apiUrl = `${API_BASE_URL}/pacientes`;
 
   constructor(private http: HttpClient) {}
 

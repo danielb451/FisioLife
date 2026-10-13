@@ -1,0 +1,93 @@
+REVISAR
+Fecha: 2026-10-07T21:50:42.673Z
+Total: 68; aprobadas: 66; fallidas: 2; omitidas/pendientes: 0
+
+[FALLIDA] rechaza solicitud sin cabecera Authorization
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+401 !== 200
+
+    at TestContext.<anonymous> (C:\Users\danie\OneDrive\Documentos\Proyectos\FisioLife\backend\tests\unit\autenticacion.test.js:20:10)
+    at Test.runInAsyncScope (node:async_hooks:214:14)
+    at Test.run (node:internal/test_runner/test:1047:25)
+    at Test.start (node:internal/test_runner/test:944:17)
+    at startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+[FALLIDA] rechaza esquema distinto de Bearer
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+401 !== 200
+
+    at TestContext.<anonymous> (C:\Users\danie\OneDrive\Documentos\Proyectos\FisioLife\backend\tests\unit\autenticacion.test.js:26:10)
+    at Test.runInAsyncScope (node:async_hooks:214:14)
+    at Test.run (node:internal/test_runner/test:1047:25)
+    at Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    at Test.postRun (node:internal/test_runner/test:1173:19)
+    at Test.run (node:internal/test_runner/test:1101:12)
+    at async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+[APROBADA] rechaza Bearer sin token
+[APROBADA] rechaza token malformado
+[APROBADA] rechaza token firmado con otro secreto
+[APROBADA] rechaza token expirado
+[APROBADA] token válido incorpora usuario y ejecuta next una sola vez
+[APROBADA] login exige correo y contraseña sin consultar BD
+[APROBADA] login rechaza correo no registrado
+[APROBADA] login rechaza contraseña incorrecta sin emitir token
+[APROBADA] login correcto compara hash y devuelve token sin contraseña
+[APROBADA] login responde 500 si falla la consulta a BD
+[APROBADA] login responde 500 si falla la comparación de contraseña
+[APROBADA] id acepta identificador positivo: 1
+[APROBADA] id acepta identificador positivo: 2
+[APROBADA] id acepta identificador positivo: 9007199254740991
+[APROBADA] id rechaza identificador inválido: 0
+[APROBADA] id rechaza identificador inválido: -1
+[APROBADA] id rechaza identificador inválido: 1.5
+[APROBADA] id rechaza identificador inválido: abc
+[APROBADA] id rechaza identificador inválido: 
+[APROBADA] id rechaza identificador inválido: null
+[APROBADA] id rechaza identificador inválido: undefined
+[APROBADA] id rechaza identificador inválido: 9007199254740992
+[APROBADA] integer acepta entero no negativo: 0
+[APROBADA] integer acepta entero no negativo: 5
+[APROBADA] integer acepta entero no negativo: 12
+[APROBADA] integer rechaza valor inválido: -1
+[APROBADA] integer rechaza valor inválido: 1.5
+[APROBADA] integer rechaza valor inválido: 
+[APROBADA] integer rechaza valor inválido: null
+[APROBADA] integer rechaza valor inválido: undefined
+[APROBADA] integer rechaza valor inválido: abc
+[APROBADA] date acepta fecha real: 2024-02-29
+[APROBADA] date acepta fecha real: 2026-10-07
+[APROBADA] date acepta fecha real: 2026-12-31
+[APROBADA] date rechaza fecha inválida: 2026-02-29
+[APROBADA] date rechaza fecha inválida: 2026-02-30
+[APROBADA] date rechaza fecha inválida: 2026-13-01
+[APROBADA] date rechaza fecha inválida: 07/10/2026
+[APROBADA] date rechaza fecha inválida: 
+[APROBADA] date rechaza fecha inválida: null
+[APROBADA] text acepta texto y rechaza espacios y valores no textuales
+[APROBADA] treatment acepta tratamiento completo
+[APROBADA] treatment acepta diagnóstico en lugar de nombre
+[APROBADA] treatment acepta cero sesiones y fechas opcionales vacías
+[APROBADA] treatment acepta estado Pendiente
+[APROBADA] treatment acepta estado En tratamiento
+[APROBADA] treatment acepta estado Finalizado
+[APROBADA] treatment acepta estado Suspendido
+[APROBADA] treatment exige datos obligatorios: {"paciente_id":0}
+[APROBADA] treatment exige datos obligatorios: {"fisioterapeuta_id":-1}
+[APROBADA] treatment exige datos obligatorios: {"nombre":" "}
+[APROBADA] treatment rechaza sesiones inválidas: -1
+[APROBADA] treatment rechaza sesiones inválidas: 2.5
+[APROBADA] treatment rechaza sesiones inválidas: 
+[APROBADA] treatment rechaza sesiones inválidas: null
+[APROBADA] treatment rechaza fecha inexistente
+[APROBADA] treatment rechaza fecha final anterior al inicio
+[APROBADA] treatment acepta inicio y fin el mismo día
+[APROBADA] treatment rechaza estado desconocido
+[APROBADA] vincula al profesional cuyo correo coincide
+[APROBADA] normaliza mayúsculas y espacios del correo en ambos registros
+[APROBADA] no vincula por ID si el correo es distinto
+[APROBADA] rechaza coincidencias ambiguas después de normalizar
+[APROBADA] devuelve null si la lista de profesionales está vacía
+[APROBADA] usuario sin correo no se vincula con profesionales sin correo
+[APROBADA] ignora profesionales sin correo y encuentra la única coincidencia
+

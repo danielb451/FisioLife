@@ -1,3 +1,4 @@
+import { API_BASE_URL } from '../api.config';
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
@@ -13,7 +14,7 @@ export interface RespuestaIA {
 })
 export class IaService {
 
-  private apiUrl = 'http://localhost:3000/api/ia';
+  private apiUrl = `${API_BASE_URL}/ia`;
 
   constructor(private http: HttpClient) {}
 

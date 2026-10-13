@@ -1,0 +1,29 @@
+<a class="skip-link" href="#contenido">Ir al contenido</a>
+<button *ngIf="menuOpen()" class="nav-overlay" aria-label="Cerrar menú" (click)="menuOpen.set(false)"></button>
+<aside class="app-sidebar" [class.is-open]="menuOpen()">
+  <a routerLink="/dashboard" class="clinic-brand" aria-label="Pelvi Center, inicio">
+    <img src="/pelvi-center.png" alt="Pelvi Center" />
+  </a>
+  <span class="nav-caption">GESTIÓN CLÍNICA</span>
+  <nav aria-label="Navegación principal">
+    <a *ngFor="let item of links" [routerLink]="item.path" routerLinkActive="active" ariaCurrentWhenActive="page">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path [attr.d]="item.icon"/></svg>
+      {{item.label}}
+    </a>
+  </nav>
+  <div class="sidebar-bottom">
+    <span class="avatar">{{usuario?.nombre?.charAt(0) || 'U'}}</span>
+    <div><strong>{{usuario?.nombre}}</strong><small>{{usuario?.rol}}</small></div>
+    <button (click)="salir()" title="Cerrar sesión" aria-label="Cerrar sesión">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M9 4H4v16h5 M14 8l4 4-4 4 M8 12h11"/></svg>
+    </button>
+  </div>
+</aside>
+<div class="app-workspace">
+  <header class="app-topbar">
+    <div class="topbar-brand"><button class="menu-toggle" (click)="menuOpen.set(!menuOpen())" [attr.aria-expanded]="menuOpen()" aria-label="Abrir navegación">☰</button><strong>FisioLife<span class="brand-dot">.</span></strong><span class="brand-divider"></span><span>Pelvi Center</span></div>
+    <span class="workspace-label">Espacio clínico</span>
+  </header>
+  <main id="contenido"><router-outlet /></main>
+  <footer class="workspace-footer">FisioLife · Pelvi Center</footer>
+</div>

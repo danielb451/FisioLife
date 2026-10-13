@@ -1,56 +1,22 @@
 <div class="citas-page">
   <header class="page-header">
     <div>
-      <span class="page-label">Agenda clínica</span>
-      <h1>Gestión de Citas</h1>
-      <p>Programa, edita y administra las citas fisioterapéuticas de los pacientes.</p>
+      
+      <h1>Citas</h1>
+      
     </div>
 
-    <a routerLink="/dashboard" class="back-link">
-      Volver al dashboard
-    </a>
+    
   </header>
 
-  <section class="stats-grid">
-    <article class="stat-card">
-      <span class="stat-icon">📅</span>
-      <div>
-        <h3>{{ citas.length }}</h3>
-        <p>Total de citas</p>
-      </div>
-    </article>
-
-    <article class="stat-card">
-      <span class="stat-icon">🕘</span>
-      <div>
-        <h3>{{ totalHoy() }}</h3>
-        <p>Citas de hoy</p>
-      </div>
-    </article>
-
-    <article class="stat-card">
-      <span class="stat-icon">✅</span>
-      <div>
-        <h3>{{ contarPorEstado('Confirmada') }}</h3>
-        <p>Confirmadas</p>
-      </div>
-    </article>
-
-    <article class="stat-card">
-      <span class="stat-icon">⏳</span>
-      <div>
-        <h3>{{ contarPorEstado('Pendiente') }}</h3>
-        <p>Pendientes</p>
-      </div>
-    </article>
-  </section>
+  
 
   <section class="content-grid">
     <div class="form-card">
       <div class="card-title">
         <div>
           <h2>{{ editando ? 'Editar cita' : 'Registrar cita' }}</h2>
-          <p>{{ editando ? 'Actualiza los datos de la cita seleccionada.' : 'Completa los datos para programar una nueva cita.' }}</p>
+          
         </div>
       </div>
 
@@ -66,11 +32,18 @@
         <label>Paciente *</label>
         <select name="paciente_id" [(ngModel)]="cita.paciente_id">
           <option [ngValue]="null">Seleccione un paciente</option>
+          <option *ngIf="pacienteHistorico" [ngValue]="cita.paciente_id">Paciente histórico (conservar vínculo)</option>
           <option *ngFor="let p of pacientes" [ngValue]="p.id">
             {{ p.nombre }} {{ p.apellido }} - CI: {{ p.ci || 'Sin CI' }}
           </option>
         </select>
 
+        <label>Fisioterapeuta</label>
+        <select name="fisioterapeuta_id" [(ngModel)]="cita.fisioterapeuta_id">
+          <option [ngValue]="null">Sin asignar</option>
+          <option *ngIf="profesionalHistorico" [ngValue]="cita.fisioterapeuta_id">Profesional histórico (conservar vínculo)</option>
+          <option *ngFor="let f of fisioterapeutas" [ngValue]="f.id">{{f.nombre}} {{f.apellido}}</option>
+        </select>
         <div class="form-row">
           <div>
             <label>Fecha *</label>
@@ -184,6 +157,7 @@
                 <strong>{{ c.paciente_nombre }} {{ c.paciente_apellido }}</strong>
                 <small>CI: {{ c.paciente_ci || 'Sin CI' }}</small>
                 <small>Tel: {{ c.paciente_telefono || 'Sin teléfono' }}</small>
+                <small>{{c.fisio_nombre ? c.fisio_nombre + ' ' + c.fisio_apellido : 'Profesional sin asignar'}}</small>
               </td>
 
               <td>{{ c.fecha | date:'dd/MM/yyyy' }}</td>

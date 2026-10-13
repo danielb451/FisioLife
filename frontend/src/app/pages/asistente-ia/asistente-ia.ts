@@ -1,7 +1,6 @@
 import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { RouterLink } from '@angular/router';
 
 import { PacientesService, Paciente } from '../../services/pacientes.service';
 import { IaService } from '../../services/ia.service';
@@ -9,7 +8,7 @@ import { IaService } from '../../services/ia.service';
 @Component({
   selector: 'app-asistente-ia',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterLink],
+  imports: [CommonModule, FormsModule],
   templateUrl: './asistente-ia.html',
   styleUrl: './asistente-ia.css'
 })
@@ -41,9 +40,11 @@ export class AsistenteIaComponent implements OnInit {
     this.pacientesService.listar().subscribe({
       next: (data) => {
         this.pacientes = data;
+        this.cdr.detectChanges();
       },
       error: () => {
         this.error = 'No se pudieron cargar los pacientes';
+        this.cdr.detectChanges();
       }
     });
   }
@@ -58,11 +59,16 @@ export class AsistenteIaComponent implements OnInit {
     }
 
     this.imagen = input.files[0];
+    if (!['image/jpeg','image/png','image/webp'].includes(this.imagen.type) || this.imagen.size>5*1024*1024) {
+      this.error='Selecciona una imagen JPEG, PNG o WebP de hasta 5 MB';
+      this.imagen=null; this.imagenPreview=null;input.value='';return;
+    }
 
     const reader = new FileReader();
 
     reader.onload = () => {
       this.imagenPreview = reader.result as string;
+      this.cdr.detectChanges();
     };
 
     reader.readAsDataURL(this.imagen);
@@ -94,7 +100,7 @@ export class AsistenteIaComponent implements OnInit {
       this.imagen
     ).subscribe({
       next: (res) => {
-        console.log('Respuesta IA:', res);
+
 
         this.mensaje = res.mensaje;
         this.respuestaIA = res.respuesta;

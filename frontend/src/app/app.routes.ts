@@ -1,3 +1,4 @@
+import { ConsultasPacientesComponent } from './pages/consultas-pacientes/consultas-pacientes';
 import { Routes } from '@angular/router';
 import { LoginComponent } from './pages/login/login';
 import { DashboardComponent } from './pages/dashboard/dashboard';
@@ -9,8 +10,10 @@ import { EvolucionesComponent } from './pages/evoluciones/evoluciones';
 import { EspecialidadesComponent } from './pages/especialidades/especialidades';
 import { AsistenteIaComponent } from './pages/asistente-ia/asistente-ia';
 import { authGuard } from './guards/auth-guard';
+import { ShellComponent } from './layout/shell';
 
-export const routes: Routes = [
+const clinicalRoutes: Routes = [
+  { path: 'consultas-pacientes', component: ConsultasPacientesComponent, canActivate: [authGuard] },
   {
     path: '',
     redirectTo: 'login',
@@ -64,4 +67,13 @@ export const routes: Routes = [
     path: '**',
     redirectTo: 'login'
   }
+];
+
+export const routes: Routes = [
+  {path:'login',component:LoginComponent},
+  {path:'',component:ShellComponent,canActivate:[authGuard],children:[
+    {path:'',redirectTo:'dashboard',pathMatch:'full'},
+    ...clinicalRoutes.filter(r=>r.path!=='' && r.path!=='login' && r.path!=='**')
+  ]},
+  {path:'**',redirectTo:'dashboard'}
 ];

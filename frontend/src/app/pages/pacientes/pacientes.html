@@ -1,58 +1,22 @@
 <div class="pacientes-page">
   <header class="page-header">
     <div>
-      <span class="page-label">Registro clínico</span>
-      <h1>Gestión de Pacientes</h1>
-      <p>Administra los datos personales, contacto y motivo de consulta de los pacientes.</p>
+      
+      <h1>Pacientes</h1>
+      
     </div>
 
-    <a routerLink="/dashboard" class="back-link">
-      Volver al dashboard
-    </a>
+    
   </header>
 
-  <section class="stats-grid">
-    <article class="stat-card">
-      <span class="stat-icon">👥</span>
-      <div>
-        <h3>{{ pacientes.length }}</h3>
-        <p>Total de pacientes</p>
-      </div>
-    </article>
-
-    <article class="stat-card">
-      <span class="stat-icon">📞</span>
-      <div>
-        <h3>{{ totalConTelefono() }}</h3>
-        <p>Con teléfono</p>
-      </div>
-    </article>
-
-    <article class="stat-card">
-      <span class="stat-icon">✉️</span>
-      <div>
-        <h3>{{ totalConEmail() }}</h3>
-        <p>Con email</p>
-      </div>
-    </article>
-
-    <article class="stat-card">
-      <span class="stat-icon">🔎</span>
-      <div>
-        <h3>{{ pacientesFiltrados.length }}</h3>
-        <p>Mostrados</p>
-      </div>
-    </article>
-  </section>
+  
 
   <section class="content-grid">
     <div class="form-card">
       <div class="card-title">
         <div>
           <h2>{{ editando ? 'Editar paciente' : 'Registrar paciente' }}</h2>
-          <p>
-            {{ editando ? 'Actualiza los datos del paciente seleccionado.' : 'Completa los datos para crear un nuevo registro.' }}
-          </p>
+          
         </div>
       </div>
 

@@ -1,56 +1,22 @@
 <div class="evoluciones-page">
   <header class="page-header">
     <div>
-      <span class="page-label">Seguimiento terapéutico</span>
+      
       <h1>Evoluciones Clínicas</h1>
-      <p>Registra el progreso, procedimientos y recomendaciones de cada sesión terapéutica.</p>
+      
     </div>
 
-    <a routerLink="/dashboard" class="back-link">
-      Volver al dashboard
-    </a>
+    
   </header>
 
-  <section class="stats-grid">
-    <article class="stat-card">
-      <span class="stat-icon">📋</span>
-      <div>
-        <h3>{{ tratamientos.length }}</h3>
-        <p>Tratamientos disponibles</p>
-      </div>
-    </article>
-
-    <article class="stat-card">
-      <span class="stat-icon">📈</span>
-      <div>
-        <h3>{{ totalEvoluciones() }}</h3>
-        <p>Evoluciones registradas</p>
-      </div>
-    </article>
-
-    <article class="stat-card">
-      <span class="stat-icon">🔢</span>
-      <div>
-        <h3>{{ obtenerUltimaSesion() }}</h3>
-        <p>Última sesión</p>
-      </div>
-    </article>
-
-    <article class="stat-card">
-      <span class="stat-icon">📅</span>
-      <div>
-        <h3 class="date-stat">{{ ultimaFecha() }}</h3>
-        <p>Última evolución</p>
-      </div>
-    </article>
-  </section>
+  
 
   <section class="content-grid">
     <div class="form-card">
       <div class="card-title">
         <div>
           <h2>Registrar evolución</h2>
-          <p>Selecciona un tratamiento y registra el avance de la sesión.</p>
+          
         </div>
       </div>
 
@@ -76,7 +42,7 @@
             [ngValue]="t.id"
           >
             {{ t.paciente_nombre }} {{ t.paciente_apellido }} -
-            {{ t.diagnostico || 'Sin diagnóstico' }}
+            {{ t.nombre || t.diagnostico || 'Tratamiento' }}
           </option>
         </select>
 

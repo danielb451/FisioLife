@@ -1,8 +1,13 @@
+import { API_BASE_URL } from '../api.config';
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 
 export interface Tratamiento {
+  nombre?: string;
+  descripcion?: string;
+  cita_id?: number | null;
+  sesiones_duplicadas?: number;
   id?: number;
   paciente_id: number | null;
   fisioterapeuta_id: number | null;
@@ -26,7 +31,7 @@ export interface Tratamiento {
 })
 export class TratamientosService {
 
-  private apiUrl = 'http://localhost:3000/api/tratamientos';
+  private apiUrl = `${API_BASE_URL}/tratamientos`;
 
   constructor(private http: HttpClient) {}
 

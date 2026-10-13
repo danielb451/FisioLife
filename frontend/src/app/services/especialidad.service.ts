@@ -1,3 +1,4 @@
+import { API_BASE_URL } from '../api.config';
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
@@ -14,7 +15,7 @@ export interface Especialidad {
   providedIn: 'root'
 })
 export class EspecialidadesService {
-  private apiUrl = 'http://localhost:3000/api/especialidades';
+  private apiUrl = `${API_BASE_URL}/especialidades`;
 
   constructor(private http: HttpClient) {}
 

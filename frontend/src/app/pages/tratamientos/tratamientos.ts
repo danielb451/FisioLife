@@ -76,7 +76,7 @@ export class TratamientosComponent implements OnInit {
 
     this.tratamientosService.listar().subscribe({
       next: (data: Tratamiento[]) => {
-        console.log('Tratamientos recibidos:', data);
+
 
         this.tratamientos = data;
         this.tratamientosFiltrados = [...data];
@@ -130,9 +130,9 @@ export class TratamientosComponent implements OnInit {
     if (
       !this.tratamiento.paciente_id ||
       !this.tratamiento.fisioterapeuta_id ||
-      !this.tratamiento.diagnostico.trim()
+      !(this.tratamiento.nombre || this.tratamiento.diagnostico || '').trim()
     ) {
-      this.error = 'Paciente, fisioterapeuta y diagnóstico son obligatorios.';
+      this.error = 'Paciente, fisioterapeuta y nombre del tratamiento son obligatorios.';
       this.cdr.detectChanges();
       return;
     }
@@ -191,6 +191,7 @@ export class TratamientosComponent implements OnInit {
     this.idEditando = t.id || null;
 
     this.tratamiento = {
+      nombre: t.nombre || '',
       paciente_id: t.paciente_id,
       fisioterapeuta_id: t.fisioterapeuta_id,
       diagnostico: t.diagnostico || '',
@@ -216,6 +217,14 @@ export class TratamientosComponent implements OnInit {
       top: 0,
       behavior: 'smooth'
     });
+  }
+
+  get pacienteHistorico(): boolean {
+    return this.editando && !!this.tratamiento.paciente_id && !this.pacientes.some(p => p.id === this.tratamiento.paciente_id);
+  }
+
+  get profesionalHistorico(): boolean {
+    return this.editando && !!this.tratamiento.fisioterapeuta_id && !this.fisioterapeutas.some(f => f.id === this.tratamiento.fisioterapeuta_id);
   }
 
   eliminarTratamiento(id?: number): void {
@@ -270,6 +279,7 @@ export class TratamientosComponent implements OnInit {
     this.tratamientosFiltrados = this.tratamientos.filter((t) => {
       const coincideTexto =
         !texto ||
+        (t.nombre || '').toLowerCase().includes(texto) ||
         (t.paciente_nombre || '').toLowerCase().includes(texto) ||
         (t.paciente_apellido || '').toLowerCase().includes(texto) ||
         (t.fisio_nombre || '').toLowerCase().includes(texto) ||

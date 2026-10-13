@@ -1,7 +1,6 @@
 import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { RouterLink } from '@angular/router';
 
 import {
   EspecialidadesService,
@@ -11,7 +10,7 @@ import {
 @Component({
   selector: 'app-especialidades',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterLink],
+  imports: [CommonModule, FormsModule],
   templateUrl: './especialidades.html',
   styleUrl: './especialidades.css'
 })
@@ -51,7 +50,7 @@ export class EspecialidadesComponent implements OnInit {
 
     this.especialidadesService.obtenerEspecialidades().subscribe({
       next: (data: Especialidad[]) => {
-        console.log('Especialidades recibidas:', data);
+
 
         this.especialidades = data;
         this.especialidadesFiltradas = [...data];

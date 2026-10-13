@@ -1,58 +1,22 @@
 <div class="especialidades-page">
   <header class="page-header">
     <div>
-      <span class="page-label">Áreas clínicas</span>
-      <h1>Gestión de Especialidades</h1>
-      <p>Administra las áreas de atención fisioterapéutica de la clínica.</p>
+      
+      <h1>Especialidades</h1>
+      
     </div>
 
-    <a routerLink="/dashboard" class="back-link">
-      Volver al dashboard
-    </a>
+    
   </header>
 
-  <section class="stats-grid">
-    <article class="stat-card">
-      <span class="stat-icon">🏥</span>
-      <div>
-        <h3>{{ especialidades.length }}</h3>
-        <p>Total especialidades</p>
-      </div>
-    </article>
-
-    <article class="stat-card">
-      <span class="stat-icon">✅</span>
-      <div>
-        <h3>{{ totalActivas() }}</h3>
-        <p>Activas</p>
-      </div>
-    </article>
-
-    <article class="stat-card">
-      <span class="stat-icon">⛔</span>
-      <div>
-        <h3>{{ totalInactivas() }}</h3>
-        <p>Inactivas</p>
-      </div>
-    </article>
-
-    <article class="stat-card">
-      <span class="stat-icon">🔎</span>
-      <div>
-        <h3>{{ especialidadesFiltradas.length }}</h3>
-        <p>Mostradas</p>
-      </div>
-    </article>
-  </section>
+  
 
   <section class="content-grid">
     <div class="form-card">
       <div class="card-title">
         <div>
           <h2>{{ editando ? 'Editar especialidad' : 'Registrar especialidad' }}</h2>
-          <p>
-            {{ editando ? 'Actualiza los datos de la especialidad seleccionada.' : 'Completa los datos para registrar una nueva especialidad.' }}
-          </p>
+          
         </div>
       </div>
 

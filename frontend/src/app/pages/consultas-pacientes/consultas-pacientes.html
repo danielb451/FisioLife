@@ -2,12 +2,10 @@
   <header class="page-header">
     <div>
       <h1>Consultas de Pacientes</h1>
-      <p>Busca pacientes registrados y revisa su información básica.</p>
+      
     </div>
 
-    <a routerLink="/dashboard" class="btn-secondary">
-      Volver al dashboard
-    </a>
+    
   </header>
 
   <section class="search-card">
@@ -20,6 +18,8 @@
     />
   </section>
 
+  <p *ngIf="cargando">Cargando pacientes...</p>
+  <p *ngIf="error" role="alert">{{ error }}</p>
   <section class="table-card">
     <div class="table-header">
       <h2>Listado de pacientes</h2>

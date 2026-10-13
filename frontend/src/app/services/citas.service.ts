@@ -1,8 +1,12 @@
+import { API_BASE_URL } from '../api.config';
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 
 export interface Cita {
+  fisioterapeuta_id?: number | null;
+  fisio_nombre?: string;
+  fisio_apellido?: string;
   id?: number;
   paciente_id: number | null;
   paciente_nombre?: string;
@@ -21,7 +25,7 @@ export interface Cita {
   providedIn: 'root'
 })
 export class CitasService {
-  private apiUrl = 'http://localhost:3000/api/citas';
+  private apiUrl = `${API_BASE_URL}/citas`;
 
   constructor(private http: HttpClient) {}
 

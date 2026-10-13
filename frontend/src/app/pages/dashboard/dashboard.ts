@@ -1,17 +1,22 @@
 import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { Router, RouterLink, RouterLinkActive } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { AuthService, Usuario } from '../../services/auth.service';
 import { DashboardService, DashboardData } from '../../services/dashboard.service';
+import { HttpClient } from '@angular/common/http';
+import { API_BASE_URL } from '../../api.config';
 
 @Component({
   selector: 'app-dashboard',
   standalone: true,
-  imports: [CommonModule, RouterLink, RouterLinkActive],
+  imports: [CommonModule, RouterLink],
   templateUrl: './dashboard.html',
   styleUrl: './dashboard.css'
 })
 export class DashboardComponent implements OnInit {
+  estadoSistema: {database:boolean;schema:boolean;ollama:boolean;textModel:boolean;visionModel:boolean}|null=null;
+  comprobando=false;
+  errorEstado='';
   usuario: Usuario | null = null;
 
   datos: DashboardData = {
@@ -66,6 +71,7 @@ export class DashboardComponent implements OnInit {
   ];
 
   constructor(
+    private http: HttpClient,
     private authService: AuthService,
     private dashboardService: DashboardService,
     private router: Router,
@@ -75,6 +81,15 @@ export class DashboardComponent implements OnInit {
   ngOnInit(): void {
     this.usuario = this.authService.obtenerUsuario();
     this.cargarDashboard();
+    this.cargarEstado();
+  }
+
+  cargarEstado(): void {
+    this.comprobando=true; this.errorEstado='';
+    this.http.get<any>(API_BASE_URL+'/system/status').subscribe({
+      next: data=>{this.estadoSistema=data;this.comprobando=false;this.cdr.detectChanges();},
+      error: ()=>{this.errorEstado='No se pudo comprobar la conexión';this.comprobando=false;this.cdr.detectChanges();}
+    });
   }
 
   cargarDashboard(): void {
@@ -84,7 +99,7 @@ export class DashboardComponent implements OnInit {
 
     this.dashboardService.obtenerDatos().subscribe({
       next: (data: DashboardData) => {
-        console.log('Dashboard recibido:', data);
+
 
         this.datos = data;
         this.cargando = false;

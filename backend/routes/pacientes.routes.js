@@ -2,6 +2,21 @@ const express = require('express');
 const pool = require('../config/db');
 
 const router = express.Router();
+const v = require('../middleware/validation');
+router.use((req,res,next) => {
+ if (['POST','PUT'].includes(req.method)) {
+  const b=req.body;
+  if (!v.text(b.nombre)||!v.text(b.apellido)) return res.status(400).json({mensaje:'Nombre y apellido son obligatorios'});
+  for (const field of ['fecha_nacimiento','fecha_contratacion']) {
+   if (b[field] && !v.date(b[field])) return res.status(400).json({mensaje:'Fecha inválida'});
+  }
+  if (b.fecha_nacimiento && b.fecha_nacimiento > new Date().toISOString().slice(0,10)) return res.status(400).json({mensaje:'La fecha de nacimiento no puede ser futura'});
+  if ('especialidad' in b && !v.text(b.especialidad)) return res.status(400).json({mensaje:'Especialidad obligatoria'});
+  if (b.estado_laboral && !['Activo','Inactivo','Vacaciones'].includes(b.estado_laboral)) return res.status(400).json({mensaje:'Estado laboral inválido'});
+  b.nombre=b.nombre.trim(); b.apellido=b.apellido.trim();
+ }
+ next();
+});
 
 /* LISTAR PACIENTES */
 router.get('/', async (req, res) => {

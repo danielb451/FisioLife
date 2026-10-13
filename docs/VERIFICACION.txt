@@ -1,0 +1,94 @@
+VERIFICACIÓN — 24/09/2026
+
+Backend: 19 pruebas aprobadas, 0 fallidas. HTTP real contra Express con
+MySQL y Ollama simulados; no prueba SQL contra un servidor real.
+Sintaxis: node --check aprobado para JavaScript propio del backend.
+Frontend: compilación Angular de producción aprobada.
+Navegador Chromium: login, siete módulos desde el panel, barra lateral
+persistente, alta de paciente ficticio, enlace tratamiento-evoluciones,
+menú móvil y cierre de sesión. Sin errores JavaScript de página.
+API simulada durante estas pruebas de interfaz.
+
+Inspección visual: login, dashboard, tratamientos y móvil; capturas con
+datos ficticios en docs/capturas. Los indicadores de conexión que aparecen
+en las capturas son simulados y no prueban conectividad real.
+
+Pendiente en el ordenador del usuario: backup, npm run db:migrate,
+npm run doctor y pruebas con MySQL/Ollama reales. No fue posible iniciar
+esos servicios locales del usuario desde este entorno.
+
+=== RESULTADOS BACKEND ===
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm.
+
+> fisiolife-backend@1.0.0 test
+> node --test tests/*.test.js
+
+✔ fechas reales e identificadores positivos (1.299869ms)
+✔ API clínica exige JWT en todos los módulos (45.936087ms)
+✔ login permanece accesible sin JWT (10.953269ms)
+✔ evolución: rechaza sesiones negativas sin consultar BD (4.83297ms)
+✔ evolución: no permite exceder el plan (2.271861ms)
+✔ evolución: detecta duplicados y revierte (2.858089ms)
+✔ evolución: conserva dolor cero y confirma transacción (2.995437ms)
+✔ evolución: impide registrar fuera de fechas o en tratamiento cerrado (5.20227ms)
+✔ tratamiento: fechas vacías pasan como NULL y no acepta avance manual (3.227848ms)
+✔ tratamiento: impide trasladar sesiones a otro paciente (2.069955ms)
+✔ tratamiento: rechaza fechas invertidas y cantidades fraccionarias (3.988781ms)
+✔ tratamiento por ID existente y no existente (3.350845ms)
+✔ eliminar evolución: bloqueo del tratamiento y borrado lógico (2.364902ms)
+✔ citas y pacientes rechazan datos inválidos (3.775008ms)
+Solo se admiten imágenes JPEG, PNG o WebP
+✔ imagen no válida rechazada sin archivos temporales (5.577167ms)
+✔ cita: conserva profesional existente cuando PUT no lo envía (2.862255ms)
+✔ cita: rechaza horario ocupado de paciente o profesional (2.522841ms)
+✔ migración: vincula por correo y rechaza coincidencias ambiguas (0.472535ms)
+✔ Ollama: acepta consulta de suelo pélvico y selecciona modelo de texto (3.163332ms)
+ℹ tests 19
+ℹ suites 0
+ℹ pass 19
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 340.474685
+
+=== COMPILACIÓN FRONTEND ===
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm.
+
+> fisiolife-frontend@1.0.0 build
+> ng build --configuration production
+
+❯ Building...
+✔ Building...
+Initial chunk files | Names         |  Raw size | Estimated transfer size
+main-56RP4EHQ.js    | main          | 414.37 kB |                97.23 kB
+styles-G7XYF2VM.css | styles        |   6.58 kB |                 1.81 kB
+
+                    | Initial total | 420.94 kB |                99.05 kB
+
+Application bundle generation complete. [3.368 seconds] - 2026-09-24T00:36:45.338Z
+
+Output location: /workspace/scratch/79cf274a650d/work/FisioLife/frontend/dist/fisiolife-frontend
+
+
+=== NAVEGADOR (DATOS FICTICIOS) ===
+POST demo pacientes {
+  nombre: 'Prueba',
+  apellido: 'Interfaz',
+  ci: '',
+  telefono: '',
+  email: '',
+  direccion: '',
+  fecha_nacimiento: '',
+  genero: 'Otro',
+  motivo_consulta: ''
+}
+{
+  "screens": 7,
+  "login": true,
+  "patientForm": true,
+  "linkedEvolution": true,
+  "mobileMenu": true,
+  "logout": true,
+  "pageErrors": 0
+}

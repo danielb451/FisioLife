@@ -1,18 +1,19 @@
+import { EspecialidadesService, Especialidad } from '../../services/especialidad.service';
 import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { RouterLink } from '@angular/router';
 
 import { FisioterapeutasService, Fisioterapeuta } from '../../services/fisioterapeutas.service';
 
 @Component({
   selector: 'app-fisioterapeutas',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterLink],
+  imports: [CommonModule, FormsModule],
   templateUrl: './fisioterapeutas.html',
   styleUrl: './fisioterapeutas.css'
 })
 export class FisioterapeutasComponent implements OnInit {
+  especialidades: Especialidad[] = [];
   fisioterapeutas: Fisioterapeuta[] = [];
   fisioterapeutasFiltrados: Fisioterapeuta[] = [];
 
@@ -42,12 +43,17 @@ export class FisioterapeutasComponent implements OnInit {
   };
 
   constructor(
+    private especialidadesService: EspecialidadesService,
     private fisioterapeutasService: FisioterapeutasService,
     private cdr: ChangeDetectorRef
   ) {}
 
   ngOnInit(): void {
     this.cargarFisioterapeutas();
+    this.especialidadesService.obtenerEspecialidades().subscribe({
+      next: data => { this.especialidades = data.filter(e => Number(e.estado) === 1); this.cdr.detectChanges(); },
+      error: () => { this.error = 'No se pudo cargar el catálogo de especialidades'; this.cdr.detectChanges(); }
+    });
   }
 
   cargarFisioterapeutas(): void {
@@ -57,7 +63,7 @@ export class FisioterapeutasComponent implements OnInit {
 
     this.fisioterapeutasService.listar().subscribe({
       next: (data: Fisioterapeuta[]) => {
-        console.log('Fisioterapeutas recibidos:', data);
+
 
         this.fisioterapeutas = data;
         this.fisioterapeutasFiltrados = [...data];

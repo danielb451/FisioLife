@@ -2,16 +2,11 @@
 
   <header class="page-header">
     <div>
-      <h1>Asistente IA Clínico</h1>
-      <p>
-        Apoyo para fisioterapeutas basado en datos del paciente,
-        consulta escrita e imagen opcional.
-      </p>
+      <h1>Asistente IA</h1>
+      
     </div>
 
-    <a routerLink="/dashboard" class="back-link">
-      Volver al dashboard
-    </a>
+    
   </header>
 
   <section class="content-grid">
@@ -56,7 +51,7 @@
       <label>Imagen opcional</label>
       <input
         type="file"
-        accept="image/*"
+        accept="image/jpeg,image/png,image/webp"
         (change)="seleccionarImagen($event)"
       >
 
@@ -84,8 +79,7 @@
       </div>
 
       <p class="warning">
-        Esta IA es solo una herramienta de apoyo.
-        El diagnóstico final debe realizarlo el profesional responsable.
+        Apoyo al profesional. No sustituye la evaluación clínica.
       </p>
 
     </div>

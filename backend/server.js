@@ -1,8 +1,9 @@
 const express = require('express');
 const cors = require('cors');
-require('dotenv').config();
+require('./config/env');
 
 const pool = require('./config/db');
+const verificarToken = require('./middleware/auth.middleware');
 
 const authRoutes = require('./routes/auth.routes');
 const pacientesRoutes = require('./routes/pacientes.routes');
@@ -32,6 +33,11 @@ app.get('/', (req, res) => {
     }
   });
 });
+
+// Solo el login es público dentro de /api.
+app.use('/api/auth', authRoutes);
+app.use('/api', verificarToken);
+app.use('/api/system', require('./routes/system.routes'));
 
 // Prueba de conexión a MySQL
 app.get('/api/test-db', async (req, res) => {
@@ -64,12 +70,12 @@ app.get('/api/dashboard', async (req, res) => {
       SELECT COUNT(*) AS total 
       FROM citas 
       WHERE fecha = CURDATE()
-      AND activo = 1
+      AND activo = 1 AND estado <> 'Cancelada'
     `);
 
     const [[tratamientos]] = await pool.query(`
       SELECT COUNT(*) AS total 
-      FROM tratamientos
+      FROM tratamientos WHERE activo = 1 AND estado IN ('Pendiente','En tratamiento')
     `);
 
     const [[usuarios]] = await pool.query(`
@@ -94,7 +100,6 @@ app.get('/api/dashboard', async (req, res) => {
   }
 });
 
-app.use('/api/auth', authRoutes);
 app.use('/api/pacientes', pacientesRoutes);
 app.use('/api/citas', citasRoutes);
 app.use('/api/fisioterapeutas', fisioterapeutasRoutes);
@@ -105,6 +110,19 @@ app.use('/api/ia', iaRoutes);
 
 const PORT = process.env.PORT || 3000;
 
+app.use((error, req, res, next) => {
+  console.error(error.message);
+  if (error.code === 'ER_DUP_ENTRY') return res.status(409).json({mensaje:'Ya existe un registro con esos datos'});
+  if (error.code === 'ER_NO_REFERENCED_ROW_2') return res.status(400).json({mensaje:'El registro relacionado no existe'});
+  if (['ER_BAD_FIELD_ERROR','ER_NO_SUCH_TABLE'].includes(error.code)) return res.status(503).json({mensaje:'La base necesita actualizarse. Ejecuta npm run db:migrate en backend.'});
+  res.status(error.code === 'LIMIT_FILE_SIZE' ? 413 : (error.status || 500))
+    .json({ mensaje: error.code === 'LIMIT_FILE_SIZE' ? 'La imagen supera 5 MB' : (error.status ? error.message : 'Error en el servidor') });
+});
+
+if (require.main === module) {
+if (!process.env.JWT_SECRET) throw new Error('Configura JWT_SECRET en backend/.env');
 app.listen(PORT, () => {
   console.log(`Servidor backend corriendo en http://localhost:${PORT}`);
 });
+}
+module.exports = app;

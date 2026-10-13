@@ -12,8 +12,8 @@ import { AuthService } from '../../services/auth.service';
   styleUrl: './login.css'
 })
 export class LoginComponent {
-  email = 'admin@fisio.com';
-  password = '123456';
+  email = '';
+  password = '';
 
   error = '';
   cargando = false;

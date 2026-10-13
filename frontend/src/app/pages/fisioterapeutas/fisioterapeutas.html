@@ -1,58 +1,22 @@
 <div class="fisioterapeutas-page">
   <header class="page-header">
     <div>
-      <span class="page-label">Personal clínico</span>
-      <h1>Gestión de Fisioterapeutas</h1>
-      <p>Administra los datos, especialidades, horarios y estado laboral del personal fisioterapéutico.</p>
+      
+      <h1>Fisioterapeutas</h1>
+      
     </div>
 
-    <a routerLink="/dashboard" class="back-link">
-      Volver al dashboard
-    </a>
+    
   </header>
 
-  <section class="stats-grid">
-    <article class="stat-card">
-      <span class="stat-icon">🧑‍⚕️</span>
-      <div>
-        <h3>{{ fisioterapeutas.length }}</h3>
-        <p>Total registrados</p>
-      </div>
-    </article>
-
-    <article class="stat-card">
-      <span class="stat-icon">✅</span>
-      <div>
-        <h3>{{ totalActivos() }}</h3>
-        <p>Activos</p>
-      </div>
-    </article>
-
-    <article class="stat-card">
-      <span class="stat-icon">🌤️</span>
-      <div>
-        <h3>{{ totalVacaciones() }}</h3>
-        <p>En vacaciones</p>
-      </div>
-    </article>
-
-    <article class="stat-card">
-      <span class="stat-icon">⛔</span>
-      <div>
-        <h3>{{ totalInactivos() }}</h3>
-        <p>Inactivos</p>
-      </div>
-    </article>
-  </section>
+  
 
   <section class="content-grid">
     <div class="form-card">
       <div class="card-title">
         <div>
           <h2>{{ editando ? 'Editar fisioterapeuta' : 'Registrar fisioterapeuta' }}</h2>
-          <p>
-            {{ editando ? 'Actualiza los datos del fisioterapeuta seleccionado.' : 'Completa los datos para registrar un nuevo profesional.' }}
-          </p>
+          
         </div>
       </div>
 
@@ -129,9 +93,14 @@
         <input
           type="text"
           name="especialidad"
+          list="catalogo-especialidades"
           [(ngModel)]="fisioterapeuta.especialidad"
-          placeholder="Ej: Rehabilitación deportiva, traumatología, neurología..."
+          placeholder="Ej: Fisioterapia deportiva o neurológica"
         />
+
+        <datalist id="catalogo-especialidades">
+          <option *ngFor="let e of especialidades" [value]="e.nombre"></option>
+        </datalist>
 
         <label>Horario de atención</label>
         <input

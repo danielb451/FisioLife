@@ -1,126 +1,42 @@
-const express = require('express');
-const router = express.Router();
+const router = require('express').Router();
 const pool = require('../config/db');
-
-// LISTAR EVOLUCIONES POR TRATAMIENTO
-router.get('/:tratamiento_id', async (req, res) => {
-  try {
-    const { tratamiento_id } = req.params;
-
-    const [rows] = await pool.query(
-      `
-      SELECT 
-        id,
-        tratamiento_id,
-        numero_sesion,
-        fecha,
-        procedimientos,
-        observaciones,
-        dolor,
-        movilidad,
-        recomendaciones,
-        creado_en
-      FROM evoluciones
-      WHERE tratamiento_id = ?
-      AND activo = 1
-      ORDER BY numero_sesion ASC, fecha ASC
-      `,
-      [tratamiento_id]
-    );
-
-    res.json(rows);
-  } catch (error) {
-    console.error('Error al listar evoluciones:', error);
-
-    res.status(500).json({
-      mensaje: 'Error al listar evoluciones',
-      error: error.message
-    });
-  }
+const v = require('../middleware/validation');
+router.get('/:tratamiento_id',async(req,res,next)=>{
+ try {
+  if(!v.id(req.params.tratamiento_id)) return res.status(400).json({mensaje:'ID inválido'});
+  const [rows]=await pool.execute('SELECT * FROM evoluciones WHERE tratamiento_id=? AND activo=1 ORDER BY numero_sesion,fecha',[req.params.tratamiento_id]);
+  res.json(rows);
+ } catch(e) { next(e); }
 });
-
-// CREAR EVOLUCIÓN
-router.post('/', async (req, res) => {
-  try {
-    const {
-      tratamiento_id,
-      numero_sesion,
-      fecha,
-      procedimientos,
-      observaciones,
-      dolor,
-      movilidad,
-      recomendaciones
-    } = req.body;
-
-    if (!tratamiento_id || !numero_sesion || !fecha) {
-      return res.status(400).json({
-        mensaje: 'Tratamiento, número de sesión y fecha son obligatorios'
-      });
-    }
-
-    await pool.query(
-      `
-      INSERT INTO evoluciones
-      (
-        tratamiento_id,
-        numero_sesion,
-        fecha,
-        procedimientos,
-        observaciones,
-        dolor,
-        movilidad,
-        recomendaciones,
-        activo
-      )
-      VALUES (?, ?, ?, ?, ?, ?, ?, ?, 1)
-      `,
-      [
-        tratamiento_id,
-        numero_sesion,
-        fecha,
-        procedimientos || '',
-        observaciones || '',
-        dolor || '',
-        movilidad || '',
-        recomendaciones || ''
-      ]
-    );
-
-    res.json({
-      mensaje: 'Evolución registrada correctamente'
-    });
-  } catch (error) {
-    console.error('Error al crear evolución:', error);
-
-    res.status(500).json({
-      mensaje: 'Error al registrar evolución',
-      error: error.message
-    });
-  }
+router.post('/',async(req,res,next)=>{
+ let c;
+ try {
+  const b=req.body;
+  if(!v.id(b.tratamiento_id)||!v.id(b.numero_sesion)||!v.date(b.fecha)) return res.status(400).json({mensaje:'Tratamiento, sesión entera positiva y fecha válida son obligatorios'});
+  c=await pool.getConnection(); await c.beginTransaction();
+  const [[t]]=await c.execute('SELECT * FROM tratamientos WHERE id=? AND activo=1 FOR UPDATE',[b.tratamiento_id]);
+  if(!t) { await c.rollback(); return res.status(404).json({mensaje:'Tratamiento no encontrado'}); }
+  if(['Finalizado','Suspendido'].includes(t.estado)) { await c.rollback(); return res.status(409).json({mensaje:'El tratamiento está finalizado o suspendido'}); }
+  if(Number(b.numero_sesion)>Number(t.sesiones_totales)) { await c.rollback(); return res.status(400).json({mensaje:'La sesión excede el total planificado'}); }
+  if((t.fecha_inicio && b.fecha<t.fecha_inicio)||(t.fecha_fin && b.fecha>t.fecha_fin)) { await c.rollback(); return res.status(400).json({mensaje:'Fecha fuera del periodo del tratamiento'}); }
+  const [duplicates]=await c.execute('SELECT id FROM evoluciones WHERE tratamiento_id=? AND numero_sesion=? AND activo=1',[b.tratamiento_id,b.numero_sesion]);
+  if(duplicates.length) { await c.rollback(); return res.status(409).json({mensaje:'Esta sesión ya está registrada'}); }
+  const [result]=await c.execute(`INSERT INTO evoluciones (tratamiento_id,numero_sesion,fecha,procedimientos,observaciones,dolor,movilidad,recomendaciones)
+   VALUES (?,?,?,?,?,?,?,?)`,[b.tratamiento_id,b.numero_sesion,b.fecha,b.procedimientos||'',b.observaciones||'',String(b.dolor??''),b.movilidad||'',b.recomendaciones||'']);
+  await c.commit(); res.status(201).json({mensaje:'Evolución registrada correctamente',id:result.insertId});
+ } catch(e) { if(c) await c.rollback(); next(e); } finally { if(c) c.release(); }
 });
-
-// ELIMINAR EVOLUCIÓN LÓGICAMENTE
-router.delete('/:id', async (req, res) => {
-  try {
-    const { id } = req.params;
-
-    await pool.query(
-      'UPDATE evoluciones SET activo = 0 WHERE id = ?',
-      [id]
-    );
-
-    res.json({
-      mensaje: 'Evolución eliminada correctamente'
-    });
-  } catch (error) {
-    console.error('Error al eliminar evolución:', error);
-
-    res.status(500).json({
-      mensaje: 'Error al eliminar evolución',
-      error: error.message
-    });
-  }
+router.delete('/:id',async(req,res,next)=>{
+ let c;
+ try {
+  if(!v.id(req.params.id)) return res.status(400).json({mensaje:'ID inválido'});
+  c=await pool.getConnection(); await c.beginTransaction();
+  const [[e]]=await c.execute('SELECT tratamiento_id FROM evoluciones WHERE id=? AND activo=1',[req.params.id]);
+  if(!e) { await c.rollback(); return res.status(404).json({mensaje:'Evolución no encontrada'}); }
+  await c.execute('SELECT id FROM tratamientos WHERE id=? FOR UPDATE',[e.tratamiento_id]);
+  const [result]=await c.execute('UPDATE evoluciones SET activo=0 WHERE id=? AND activo=1',[req.params.id]);
+  if(!result.affectedRows) { await c.rollback(); return res.status(404).json({mensaje:'Evolución no encontrada'}); }
+  await c.commit(); res.json({mensaje:'Evolución eliminada correctamente'});
+ } catch(e) { if(c) await c.rollback(); next(e); } finally { if(c) c.release(); }
 });
-
-module.exports = router;
+module.exports=router;

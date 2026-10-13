@@ -1,14 +1,18 @@
 const express = require('express');
 const axios = require('axios');
 const multer = require('multer');
-const fs = require('fs');
 
 const pool = require('../config/db');
 
 const router = express.Router();
 
 const upload = multer({
-  dest: 'uploads/ia/',
+  storage: multer.memoryStorage(),
+  fileFilter: (req, file, cb) => {
+    if (['image/jpeg', 'image/png', 'image/webp'].includes(file.mimetype)) return cb(null, true);
+    const error = new Error('Solo se admiten imágenes JPEG, PNG o WebP');
+    error.status = 400; cb(error);
+  },
   limits: {
     fileSize: 5 * 1024 * 1024
   }
@@ -16,16 +20,18 @@ const upload = multer({
 
 const OLLAMA_URL = process.env.OLLAMA_URL || 'http://localhost:11434/api/generate';
 const OLLAMA_MODEL_TEXT = process.env.OLLAMA_MODEL_TEXT || 'llama3.2';
-const OLLAMA_MODEL_VISION = process.env.OLLAMA_MODEL_VISION || 'llama3.2-vision';
+const OLLAMA_MODEL_VISION = process.env.OLLAMA_MODEL_VISION || 'llava';
 
 router.post('/consulta', upload.single('imagen'), async (req, res) => {
   try {
     const { paciente_id, consulta } = req.body;
 
-    const consultaTexto = (consulta || '').toLowerCase();
+    if (consulta != null && typeof consulta !== 'string') return res.status(400).json({ mensaje: 'Consulta inválida' });
+    const consultaTexto = (consulta || '').trim().toLowerCase();
 
     const palabrasPermitidas = [
-      'fisioterapia',
+      'fisioterapia', 'pelvi', 'suelo pélvico', 'incontinencia', 'prolapso', 'posparto', 'postparto',
+      'diástasis', 'diastasis', 'respiración', 'respiracion', 'embarazo',
       'fisioterapeutica',
       'fisioterapéutica',
       'rehabilitacion',
@@ -88,13 +94,13 @@ router.post('/consulta', upload.single('imagen'), async (req, res) => {
       });
     }
 
-    if (!paciente_id) {
+    if (!require('../middleware/validation').id(paciente_id)) {
       return res.status(400).json({
         mensaje: 'Debes seleccionar un paciente'
       });
     }
 
-    if (!consulta && !req.file) {
+    if (!consultaTexto && !req.file) {
       return res.status(400).json({
         mensaje: 'Debes escribir una consulta o subir una imagen'
       });
@@ -136,8 +142,6 @@ REGLAS OBLIGATORIAS:
 
 Datos del paciente:
 - Nombre: ${paciente.nombre} ${paciente.apellido}
-- CI: ${paciente.ci || 'No registrado'}
-- Teléfono: ${paciente.telefono || 'No registrado'}
 - Fecha de nacimiento: ${paciente.fecha_nacimiento || 'No registrada'}
 - Género: ${paciente.genero || 'No registrado'}
 - Motivo de consulta registrado: ${paciente.motivo_consulta || 'No registrado'}
@@ -158,9 +162,7 @@ Responde en español con esta estructura:
     let imagenBase64 = null;
 
     if (req.file) {
-      const imagenBuffer = fs.readFileSync(req.file.path);
-      imagenBase64 = imagenBuffer.toString('base64');
-      fs.unlinkSync(req.file.path);
+      imagenBase64 = req.file.buffer.toString('base64');
     }
 
     const payload = {
@@ -177,6 +179,9 @@ Responde en español con esta estructura:
       timeout: 120000
     });
 
+    if (typeof respuestaOllama.data.response !== 'string' || !respuestaOllama.data.response.trim()) {
+      return res.status(502).json({mensaje:'Ollama no devolvió una respuesta. Intenta nuevamente.'});
+    }
     res.json({
       mensaje: 'Consulta procesada correctamente',
       paciente,
@@ -186,8 +191,12 @@ Responde en español con esta estructura:
   } catch (error) {
     console.error('Error IA:', error.response?.data || error.message);
 
-    res.status(500).json({
-      mensaje: 'Error al consultar con Ollama. Verifica que Ollama esté abierto y el modelo instalado.'
+    const timeout=error.code==='ECONNABORTED';
+    const missing=error.response?.status===404;
+    res.status(timeout?504:503).json({
+      mensaje: timeout ? 'El modelo tardó demasiado. Intenta con una consulta más breve.' :
+        missing ? 'El modelo configurado no está instalado en Ollama. Revisa llama3.2 y llava.' :
+        'No se pudo conectar con Ollama. Comprueba que esté iniciado en el puerto 11434.'
     });
   }
 });

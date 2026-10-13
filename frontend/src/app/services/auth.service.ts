@@ -1,3 +1,4 @@
+import { API_BASE_URL } from '../api.config';
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
@@ -24,7 +25,7 @@ export interface LoginResponse {
   providedIn: 'root'
 })
 export class AuthService {
-  private apiUrl = 'http://localhost:3000/api/auth';
+  private apiUrl = `${API_BASE_URL}/auth`;
 
   constructor(private http: HttpClient) {}
 
@@ -43,7 +44,8 @@ export class AuthService {
 
   obtenerUsuario(): Usuario | null {
     const usuario = localStorage.getItem('usuario');
-    return usuario ? JSON.parse(usuario) as Usuario : null;
+    try { return usuario ? JSON.parse(usuario) as Usuario : null; }
+    catch { this.cerrarSesion(); return null; }
   }
 
   estaLogueado(): boolean {

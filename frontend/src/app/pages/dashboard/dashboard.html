@@ -1,181 +1,25 @@
-<div class="dashboard-layout">
-  <aside class="sidebar">
-    <div class="sidebar-brand">
-      <div class="brand-logo">FL</div>
-
-      <div>
-        <h2>FisioLife</h2>
-        <span>Sistema clínico</span>
-      </div>
-    </div>
-
-    <nav class="sidebar-nav">
-      <a routerLink="/dashboard" routerLinkActive="active">
-        <span>🏠</span>
-        Dashboard
-      </a>
-
-      <a routerLink="/pacientes" routerLinkActive="active">
-        <span></span>
-        Pacientes
-      </a>
-
-      <a routerLink="/citas" routerLinkActive="active">
-        <span></span>
-        Citas
-      </a>
-
-      <a routerLink="/fisioterapeutas" routerLinkActive="active">
-        <span></span>
-        Fisioterapeutas
-      </a>
-
-      <a routerLink="/tratamientos" routerLinkActive="active">
-        <span></span>
-        Tratamientos
-      </a>
-
-      <a routerLink="/evoluciones" routerLinkActive="active">
-        <span></span>
-        Evoluciones
-      </a>
-
-      <a routerLink="/especialidades" routerLinkActive="active">
-        <span></span>
-        Especialidades
-      </a>
-      <a routerLink="/asistente-ia" routerLinkActive="active">
-        <span>🤖</span>
-        Asistente IA
-      </a>
-    </nav>
-
-    <div class="sidebar-footer">
-      <p>Sesión activa</p>
-      <strong>{{ usuario?.rol || 'Usuario' }}</strong>
-    </div>
-  </aside>
-
-  <main class="main-content">
-    <header class="topbar">
-      <div>
-        <span class="welcome-label">Bienvenido nuevamente</span>
-        <h1>Panel Administrativo</h1>
-        <p>
-          {{ usuario?.nombre || 'Usuario' }} ·
-          {{ fechaActual | date:'dd/MM/yyyy' }}
-        </p>
-      </div>
-
-      <div class="topbar-actions">
-        <button class="refresh-btn" type="button" (click)="cargarDashboard()">
-          Actualizar
-        </button>
-
-        <button class="logout-btn" type="button" (click)="cerrarSesion()">
-          Cerrar sesión
-        </button>
-      </div>
-    </header>
-
-    <section class="status-section" *ngIf="cargando">
-      <div class="loading-card">
-        <div class="spinner"></div>
-        <p>Cargando información del sistema...</p>
-      </div>
+<div class="dashboard-page">
+  <header class="page-header"><div><span class="eyebrow">TU ESPACIO DE TRABAJO</span><h1>Resumen de la clínica</h1><p>{{fechaActual | date:'dd/MM/yyyy'}}</p></div><a class="btn-primary" routerLink="/pacientes">+ Nuevo paciente</a></header>
+  <div class="alert error" *ngIf="error" role="alert">{{error}} <button (click)="cargarDashboard()">Reintentar</button></div>
+  <section class="welcome-panel"><div><span class="welcome-kicker">PELVI CENTER</span><h2>Hola, {{usuario?.nombre?.split(' ')?.[0] || 'equipo'}}.</h2><p>Todo listo para una nueva jornada de atención.</p><a routerLink="/citas">Abrir agenda <span>↗</span></a></div><div class="welcome-art" aria-hidden="true"><i></i><b></b><em></em></div></section>
+  <section class="summary-cards" aria-label="Resumen">
+    <a class="summary-card" routerLink="/pacientes"><span class="metric-label">Pacientes</span><strong>{{cargando ? '—' : datos.pacientes}}</strong><small>Registrados y activos <span>↗</span></small></a>
+    <a class="summary-card" routerLink="/citas"><span class="metric-label">Citas de hoy</span><strong>{{cargando ? '—' : datos.citasHoy}}</strong><small>Agenda del día <span>↗</span></small></a>
+    <a class="summary-card" routerLink="/tratamientos"><span class="metric-label">Tratamientos</span><strong>{{cargando ? '—' : datos.tratamientos}}</strong><small>Pendientes y en curso <span>↗</span></small></a>
+    <article class="summary-card"><span class="metric-label">Equipo</span><strong>{{cargando ? '—' : datos.usuarios}}</strong><small>Usuarios activos</small></article>
+  </section>
+  <div class="overview-grid">
+    <section class="panel"><div class="panel-title"><h2>Atención y seguimiento</h2><span class="muted">Accesos rápidos</span></div>
+      <a class="quick-row" routerLink="/citas"><span class="quick-icon">01</span><div><strong>Organiza la agenda</strong><small>Consulta y registra citas</small></div><span>↗</span></a>
+      <a class="quick-row" routerLink="/tratamientos"><span class="quick-icon">02</span><div><strong>Revisa los tratamientos</strong><small>Planes y profesionales responsables</small></div><span>↗</span></a>
+      <a class="quick-row" routerLink="/evoluciones"><span class="quick-icon">03</span><div><strong>Registra una evolución</strong><small>Sesiones y seguimiento clínico</small></div><span>↗</span></a>
     </section>
-
-    <section class="status-section" *ngIf="error && !cargando">
-      <div class="error-card">
-        <strong>Error</strong>
-        <p>{{ error }}</p>
-        <button type="button" (click)="cargarDashboard()">Intentar nuevamente</button>
-      </div>
+    <section class="panel connection-panel"><div class="panel-title"><h2>Conexiones</h2><button class="text-button" (click)="cargarEstado()" [disabled]="comprobando">Actualizar</button></div>
+      <div class="connection-row"><span>Base de datos</span><span class="connection-badge" [class.ready]="estadoSistema?.database">{{estadoSistema ? (estadoSistema.database ? 'Conectada' : 'Sin conexión') : 'Comprobando'}}</span></div>
+      <div class="connection-row"><span>Estructura de datos</span><span class="connection-badge" [class.ready]="estadoSistema?.schema">{{estadoSistema ? (estadoSistema.schema ? 'Actualizada' : 'Pendiente') : 'Comprobando'}}</span></div>
+      <div class="connection-row"><span>Asistente de texto</span><span class="connection-badge" [class.ready]="estadoSistema?.textModel">{{estadoSistema ? (estadoSistema.textModel ? 'Disponible' : 'No disponible') : 'Comprobando'}}</span></div>
+      <div class="connection-row"><span>Análisis de imágenes</span><span class="connection-badge" [class.ready]="estadoSistema?.visionModel">{{estadoSistema ? (estadoSistema.visionModel ? 'Disponible' : 'No disponible') : 'Comprobando'}}</span></div>
+      <p class="muted" *ngIf="errorEstado">{{errorEstado}}</p><a class="assistant-link" routerLink="/asistente-ia">Abrir asistente IA <span>↗</span></a>
     </section>
-
-    <section class="summary-cards" *ngIf="!cargando && !error">
-      <article class="summary-card">
-        <div class="card-icon patients">👥</div>
-
-        <div>
-          <h3>Pacientes</h3>
-          <strong>{{ datos.pacientes }}</strong>
-          <p>Pacientes registrados</p>
-        </div>
-      </article>
-
-      <article class="summary-card">
-        <div class="card-icon appointments">📅</div>
-
-        <div>
-          <h3>Citas de hoy</h3>
-          <strong>{{ datos.citasHoy }}</strong>
-          <p>Sesiones programadas</p>
-        </div>
-      </article>
-
-      <article class="summary-card">
-        <div class="card-icon treatments">💪</div>
-
-        <div>
-          <h3>Tratamientos</h3>
-          <strong>{{ datos.tratamientos }}</strong>
-          <p>Tratamientos activos</p>
-        </div>
-      </article>
-
-      <article class="summary-card">
-        <div class="card-icon users">🔐</div>
-
-        <div>
-          <h3>Usuarios</h3>
-          <strong>{{ datos.usuarios }}</strong>
-          <p>Personal autorizado</p>
-        </div>
-      </article>
-    </section>
-
-    <section class="content-grid">
-      <article class="panel modules-panel">
-        <div class="panel-header">
-          <div>
-            <h2>Módulos principales</h2>
-            <p>Accede rápidamente a las funciones del sistema.</p>
-          </div>
-        </div>
-
-        <div class="module-grid">
-          <a
-            class="module-card"
-            *ngFor="let modulo of modulos"
-            [routerLink]="modulo.ruta"
-          >
-            <div class="module-icon">{{ modulo.icono }}</div>
-
-            <div>
-              <strong>{{ modulo.titulo }}</strong>
-              <span>{{ modulo.descripcion }}</span>
-            </div>
-          </a>
-        </div>
-      </article>
-
-      <aside class="right-column">
-
-
-        <article class="panel profile-card">
-          <div class="profile-avatar">
-            {{ usuario?.nombre?.charAt(0) || 'U' }}
-          </div>
-
-          <h3>{{ usuario?.nombre || 'Usuario' }}</h3>
-          <p>{{ usuario?.email || 'Sin correo registrado' }}</p>
-
-          <span class="role-badge">
-            {{ usuario?.rol || 'Sin rol' }}
-          </span>
-        </article>
-      </aside>
-    </section>
-  </main>
+  </div>
 </div>

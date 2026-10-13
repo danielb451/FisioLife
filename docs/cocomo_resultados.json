@@ -1,0 +1,404 @@
+{
+  "method": "Líneas físicas con código según Pygments; incluye TS, HTML, CSS, JS y SQL. Excluye comentarios y vacíos.",
+  "files": [
+    {
+      "file": "backend/config/db.js",
+      "component": "Backend Express",
+      "loc": 14
+    },
+    {
+      "file": "backend/middleware/auth.middleware.js",
+      "component": "Backend Express",
+      "loc": 17
+    },
+    {
+      "file": "backend/middleware/validation.js",
+      "component": "Backend Express",
+      "loc": 17
+    },
+    {
+      "file": "backend/routes/auth.routes.js",
+      "component": "Backend Express",
+      "loc": 54
+    },
+    {
+      "file": "backend/routes/citas.routes.js",
+      "component": "Backend Express",
+      "loc": 157
+    },
+    {
+      "file": "backend/routes/especialidades.routes.js",
+      "component": "Backend Express",
+      "loc": 109
+    },
+    {
+      "file": "backend/routes/evoluciones.routes.js",
+      "component": "Backend Express",
+      "loc": 42
+    },
+    {
+      "file": "backend/routes/fisioterapeutas.routes.js",
+      "component": "Backend Express",
+      "loc": 223
+    },
+    {
+      "file": "backend/routes/ia.routes.js",
+      "component": "Backend Express",
+      "loc": 167
+    },
+    {
+      "file": "backend/routes/pacientes.routes.js",
+      "component": "Backend Express",
+      "loc": 180
+    },
+    {
+      "file": "backend/routes/tratamientos.routes.js",
+      "component": "Backend Express",
+      "loc": 72
+    },
+    {
+      "file": "backend/scripts/create-admin.js",
+      "component": "Backend Express",
+      "loc": 12
+    },
+    {
+      "file": "backend/scripts/migrate.js",
+      "component": "Backend Express",
+      "loc": 29
+    },
+    {
+      "file": "backend/server.js",
+      "component": "Backend Express",
+      "loc": 103
+    },
+    {
+      "file": "database/schema.sql",
+      "component": "Base de datos",
+      "loc": 51
+    },
+    {
+      "file": "frontend/src/app/api.config.ts",
+      "component": "Frontend Angular",
+      "loc": 1
+    },
+    {
+      "file": "frontend/src/app/app.config.ts",
+      "component": "Frontend Angular",
+      "loc": 17
+    },
+    {
+      "file": "frontend/src/app/app.routes.ts",
+      "component": "Frontend Angular",
+      "loc": 68
+    },
+    {
+      "file": "frontend/src/app/auth.interceptor.ts",
+      "component": "Frontend Angular",
+      "loc": 22
+    },
+    {
+      "file": "frontend/src/app/guards/auth-guard.ts",
+      "component": "Frontend Angular",
+      "loc": 12
+    },
+    {
+      "file": "frontend/src/app/pages/asistente-ia/asistente-ia.css",
+      "component": "Frontend Angular",
+      "loc": 153
+    },
+    {
+      "file": "frontend/src/app/pages/asistente-ia/asistente-ia.html",
+      "component": "Frontend Angular",
+      "loc": 87
+    },
+    {
+      "file": "frontend/src/app/pages/asistente-ia/asistente-ia.ts",
+      "component": "Frontend Angular",
+      "loc": 102
+    },
+    {
+      "file": "frontend/src/app/pages/citas/citas.css",
+      "component": "Frontend Angular",
+      "loc": 374
+    },
+    {
+      "file": "frontend/src/app/pages/citas/citas.html",
+      "component": "Frontend Angular",
+      "loc": 194
+    },
+    {
+      "file": "frontend/src/app/pages/citas/citas.ts",
+      "component": "Frontend Angular",
+      "loc": 218
+    },
+    {
+      "file": "frontend/src/app/pages/consultas-pacientes/consultas-pacientes.css",
+      "component": "Frontend Angular",
+      "loc": 123
+    },
+    {
+      "file": "frontend/src/app/pages/consultas-pacientes/consultas-pacientes.html",
+      "component": "Frontend Angular",
+      "loc": 53
+    },
+    {
+      "file": "frontend/src/app/pages/consultas-pacientes/consultas-pacientes.ts",
+      "component": "Frontend Angular",
+      "loc": 36
+    },
+    {
+      "file": "frontend/src/app/pages/dashboard/dashboard.css",
+      "component": "Frontend Angular",
+      "loc": 468
+    },
+    {
+      "file": "frontend/src/app/pages/dashboard/dashboard.html",
+      "component": "Frontend Angular",
+      "loc": 151
+    },
+    {
+      "file": "frontend/src/app/pages/dashboard/dashboard.ts",
+      "component": "Frontend Angular",
+      "loc": 94
+    },
+    {
+      "file": "frontend/src/app/pages/especialidades/especialidades.css",
+      "component": "Frontend Angular",
+      "loc": 354
+    },
+    {
+      "file": "frontend/src/app/pages/especialidades/especialidades.html",
+      "component": "Frontend Angular",
+      "loc": 179
+    },
+    {
+      "file": "frontend/src/app/pages/especialidades/especialidades.ts",
+      "component": "Frontend Angular",
+      "loc": 179
+    },
+    {
+      "file": "frontend/src/app/pages/evoluciones/evoluciones.css",
+      "component": "Frontend Angular",
+      "loc": 357
+    },
+    {
+      "file": "frontend/src/app/pages/evoluciones/evoluciones.html",
+      "component": "Frontend Angular",
+      "loc": 251
+    },
+    {
+      "file": "frontend/src/app/pages/evoluciones/evoluciones.ts",
+      "component": "Frontend Angular",
+      "loc": 175
+    },
+    {
+      "file": "frontend/src/app/pages/fisioterapeutas/fisioterapeutas.css",
+      "component": "Frontend Angular",
+      "loc": 364
+    },
+    {
+      "file": "frontend/src/app/pages/fisioterapeutas/fisioterapeutas.html",
+      "component": "Frontend Angular",
+      "loc": 243
+    },
+    {
+      "file": "frontend/src/app/pages/fisioterapeutas/fisioterapeutas.ts",
+      "component": "Frontend Angular",
+      "loc": 220
+    },
+    {
+      "file": "frontend/src/app/pages/login/login.css",
+      "component": "Frontend Angular",
+      "loc": 202
+    },
+    {
+      "file": "frontend/src/app/pages/login/login.html",
+      "component": "Frontend Angular",
+      "loc": 49
+    },
+    {
+      "file": "frontend/src/app/pages/login/login.ts",
+      "component": "Frontend Angular",
+      "loc": 51
+    },
+    {
+      "file": "frontend/src/app/pages/pacientes/pacientes.css",
+      "component": "Frontend Angular",
+      "loc": 353
+    },
+    {
+      "file": "frontend/src/app/pages/pacientes/pacientes.html",
+      "component": "Frontend Angular",
+      "loc": 224
+    },
+    {
+      "file": "frontend/src/app/pages/pacientes/pacientes.ts",
+      "component": "Frontend Angular",
+      "loc": 188
+    },
+    {
+      "file": "frontend/src/app/pages/tratamientos/tratamientos.css",
+      "component": "Frontend Angular",
+      "loc": 394
+    },
+    {
+      "file": "frontend/src/app/pages/tratamientos/tratamientos.html",
+      "component": "Frontend Angular",
+      "loc": 280
+    },
+    {
+      "file": "frontend/src/app/pages/tratamientos/tratamientos.ts",
+      "component": "Frontend Angular",
+      "loc": 266
+    },
+    {
+      "file": "frontend/src/app/services/auth.service.ts",
+      "component": "Frontend Angular",
+      "loc": 48
+    },
+    {
+      "file": "frontend/src/app/services/citas.service.ts",
+      "component": "Frontend Angular",
+      "loc": 37
+    },
+    {
+      "file": "frontend/src/app/services/dashboard.service.ts",
+      "component": "Frontend Angular",
+      "loc": 20
+    },
+    {
+      "file": "frontend/src/app/services/especialidad.service.ts",
+      "component": "Frontend Angular",
+      "loc": 30
+    },
+    {
+      "file": "frontend/src/app/services/evoluciones.service.ts",
+      "component": "Frontend Angular",
+      "loc": 32
+    },
+    {
+      "file": "frontend/src/app/services/evoluciones.ts",
+      "component": "Frontend Angular",
+      "loc": 1
+    },
+    {
+      "file": "frontend/src/app/services/fisioterapeutas.service.ts",
+      "component": "Frontend Angular",
+      "loc": 40
+    },
+    {
+      "file": "frontend/src/app/services/ia.service.ts",
+      "component": "Frontend Angular",
+      "loc": 32
+    },
+    {
+      "file": "frontend/src/app/services/pacientes.service.ts",
+      "component": "Frontend Angular",
+      "loc": 38
+    },
+    {
+      "file": "frontend/src/app/services/tratamientos.service.ts",
+      "component": "Frontend Angular",
+      "loc": 44
+    },
+    {
+      "file": "frontend/src/app/services/tratamientos.ts",
+      "component": "Frontend Angular",
+      "loc": 1
+    },
+    {
+      "file": "frontend/src/styles.css",
+      "component": "Frontend Angular",
+      "loc": 12
+    }
+  ],
+  "measured": {
+    "Frontend Angular": 6837,
+    "Backend Express": 1196,
+    "Base de datos": 51
+  },
+  "projected_plus_20_percent": {
+    "Frontend Angular": 8205,
+    "Backend Express": 1436,
+    "Base de datos": 62
+  },
+  "class_exercise": {
+    "loc": 25000,
+    "ksloc": 25.0,
+    "sf": 18.8,
+    "E": 1.098,
+    "EM": 0.805759812,
+    "F": 0.31760000000000005,
+    "PM": 81.187854119435,
+    "TDEV": 14.829292304313896,
+    "equipo": 5.474829981995645,
+    "costo_bs": 446533.19765689253
+  },
+  "current_snapshot": {
+    "loc": 8084,
+    "ksloc": 8.084,
+    "sf": 18.8,
+    "E": 1.098,
+    "EM": 0.805759812,
+    "F": 0.31760000000000005,
+    "PM": 23.503179417507734,
+    "TDEV": 10.003129183613272,
+    "equipo": 2.3495827141780503,
+    "costo_bs": 129267.48679629253
+  },
+  "project_estimate": {
+    "loc": 9703,
+    "ksloc": 9.703,
+    "sf": 18.8,
+    "E": 1.098,
+    "EM": 0.805759812,
+    "F": 0.31760000000000005,
+    "PM": 28.719425999189397,
+    "TDEV": 10.660625428088661,
+    "equipo": 2.6939719618625126,
+    "costo_bs": 157956.8429955417
+  },
+  "sensitivity": {
+    "1": {
+      "loc": 8084,
+      "ksloc": 8.084,
+      "sf": 18.8,
+      "E": 1.098,
+      "EM": 0.805759812,
+      "F": 0.31760000000000005,
+      "PM": 23.503179417507734,
+      "TDEV": 10.003129183613272,
+      "equipo": 2.3495827141780503,
+      "costo_bs": 129267.48679629253
+    },
+    "1.2": {
+      "loc": 9703,
+      "ksloc": 9.703,
+      "sf": 18.8,
+      "E": 1.098,
+      "EM": 0.805759812,
+      "F": 0.31760000000000005,
+      "PM": 28.719425999189397,
+      "TDEV": 10.660625428088661,
+      "equipo": 2.6939719618625126,
+      "costo_bs": 157956.8429955417
+    },
+    "1.4": {
+      "loc": 11319,
+      "ksloc": 11.319,
+      "sf": 18.8,
+      "E": 1.098,
+      "EM": 0.805759812,
+      "F": 0.31760000000000005,
+      "PM": 34.01215761526296,
+      "TDEV": 11.248978345740701,
+      "equipo": 3.0235774814289047,
+      "costo_bs": 187066.86688394626
+    }
+  },
+  "original_measured": {
+    "Frontend Angular": 6871,
+    "Backend Express": 1231,
+    "Base de datos": 34
+  }
+}

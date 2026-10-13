@@ -1,19 +1,20 @@
 import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { RouterLink } from '@angular/router';
 
 import { CitasService, Cita } from '../../services/citas.service';
 import { PacientesService, Paciente } from '../../services/pacientes.service';
+import { FisioterapeutasService, Fisioterapeuta } from '../../services/fisioterapeutas.service';
 
 @Component({
   selector: 'app-citas',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterLink],
+  imports: [CommonModule, FormsModule],
   templateUrl: './citas.html',
   styleUrl: './citas.css'
 })
 export class CitasComponent implements OnInit {
+  fisioterapeutas:Fisioterapeuta[]=[];
   citas: Cita[] = [];
   citasFiltradas: Cita[] = [];
   pacientes: Paciente[] = [];
@@ -31,6 +32,7 @@ export class CitasComponent implements OnInit {
 
   cita: Cita = {
     paciente_id: null,
+    fisioterapeuta_id: null,
     fecha: '',
     hora: '',
     motivo: '',
@@ -39,12 +41,17 @@ export class CitasComponent implements OnInit {
   };
 
   constructor(
+    private fisioService:FisioterapeutasService,
     private citasService: CitasService,
     private pacientesService: PacientesService,
     private cdr: ChangeDetectorRef
   ) {}
 
   ngOnInit(): void {
+    this.fisioService.listar().subscribe({
+      next:data=>{this.fisioterapeutas=data;this.cdr.detectChanges();},
+      error:()=>{this.error='No se pudieron cargar los profesionales';this.cdr.detectChanges();}
+    });
     this.cargarPacientes();
     this.cargarCitas();
   }
@@ -70,7 +77,7 @@ export class CitasComponent implements OnInit {
 
     this.citasService.listar().subscribe({
       next: (data: Cita[]) => {
-        console.log('Citas recibidas:', data);
+
 
         this.citas = data;
         this.citasFiltradas = [...data];
@@ -142,6 +149,7 @@ export class CitasComponent implements OnInit {
     this.idEditando = citaSeleccionada.id || null;
 
     this.cita = {
+      fisioterapeuta_id: citaSeleccionada.fisioterapeuta_id || null,
       paciente_id: citaSeleccionada.paciente_id,
       fecha: citaSeleccionada.fecha ? citaSeleccionada.fecha.substring(0, 10) : '',
       hora: citaSeleccionada.hora ? citaSeleccionada.hora.substring(0, 5) : '',
@@ -159,6 +167,14 @@ export class CitasComponent implements OnInit {
       top: 0,
       behavior: 'smooth'
     });
+  }
+
+  get pacienteHistorico(): boolean {
+    return this.editando && !!this.cita.paciente_id && !this.pacientes.some(p => p.id === this.cita.paciente_id);
+  }
+
+  get profesionalHistorico(): boolean {
+    return this.editando && !!this.cita.fisioterapeuta_id && !this.fisioterapeutas.some(f => f.id === this.cita.fisioterapeuta_id);
   }
 
   eliminarCita(id?: number): void {
@@ -192,6 +208,7 @@ export class CitasComponent implements OnInit {
 
     this.cita = {
       paciente_id: null,
+      fisioterapeuta_id: null,
       fecha: '',
       hora: '',
       motivo: '',
@@ -252,7 +269,8 @@ export class CitasComponent implements OnInit {
   }
 
   totalHoy(): number {
-    const hoy = new Date().toISOString().substring(0, 10);
+    const now = new Date();
+    const hoy = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;
 
     return this.citas.filter((c) => {
       const fecha = c.fecha ? c.fecha.substring(0, 10) : '';

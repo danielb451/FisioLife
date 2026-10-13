@@ -1,3 +1,4 @@
+import { API_BASE_URL } from '../api.config';
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
@@ -19,7 +20,7 @@ export interface Evolucion {
   providedIn: 'root'
 })
 export class EvolucionesService {
-  private apiUrl = 'http://localhost:3000/api/evoluciones';
+  private apiUrl = `${API_BASE_URL}/evoluciones`;
 
   constructor(private http: HttpClient) {}
 

@@ -1,14 +1,13 @@
 import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { RouterLink } from '@angular/router';
 
 import { PacientesService, Paciente } from '../../services/pacientes.service';
 
 @Component({
   selector: 'app-pacientes',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterLink],
+  imports: [CommonModule, FormsModule],
   templateUrl: './pacientes.html',
   styleUrl: './pacientes.css'
 })
@@ -54,7 +53,7 @@ export class PacientesComponent implements OnInit {
 
     this.pacientesService.listar().subscribe({
       next: (data: Paciente[]) => {
-        console.log('Pacientes recibidos:', data);
+
 
         this.pacientes = data;
         this.pacientesFiltrados = [...data];

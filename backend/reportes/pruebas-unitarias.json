@@ -1,0 +1,569 @@
+{
+  "proyecto": "FisioLife",
+  "fecha": "2026-10-07T21:50:42.673Z",
+  "node": "v22.23.2",
+  "alcance": "Unidades del backend: validaciones, tratamientos, vinculación por correo, middleware JWT y controlador de login. No incluye componentes Angular, BD real ni Ollama real.",
+  "estado": "REVISAR",
+  "resumen": {
+    "total": 68,
+    "aprobadas": 66,
+    "fallidas": 2,
+    "omitidas": 0,
+    "duracionMs": 376
+  },
+  "codigoSalida": 1,
+  "errorEjecucion": "",
+  "diagnosticos": "",
+  "pruebas": [
+    {
+      "nombre": "rechaza solicitud sin cabecera Authorization",
+      "archivo": "C:\\Users\\danie\\OneDrive\\Documentos\\Proyectos\\FisioLife\\backend\\tests\\unit\\autenticacion.test.js",
+      "linea": 18,
+      "estado": "fallida",
+      "duracionMs": 1.5114,
+      "error": {
+        "mensaje": "Expected values to be strictly equal:\n\n401 !== 200\n",
+        "detalle": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n401 !== 200\n\n    at TestContext.<anonymous> (C:\\Users\\danie\\OneDrive\\Documentos\\Proyectos\\FisioLife\\backend\\tests\\unit\\autenticacion.test.js:20:10)\n    at Test.runInAsyncScope (node:async_hooks:214:14)\n    at Test.run (node:internal/test_runner/test:1047:25)\n    at Test.start (node:internal/test_runner/test:944:17)\n    at startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)"
+      }
+    },
+    {
+      "nombre": "rechaza esquema distinto de Bearer",
+      "archivo": "C:\\Users\\danie\\OneDrive\\Documentos\\Proyectos\\FisioLife\\backend\\tests\\unit\\autenticacion.test.js",
+      "linea": 24,
+      "estado": "fallida",
+      "duracionMs": 0.2142,
+      "error": {
+        "mensaje": "Expected values to be strictly equal:\n\n401 !== 200\n",
+        "detalle": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n401 !== 200\n\n    at TestContext.<anonymous> (C:\\Users\\danie\\OneDrive\\Documentos\\Proyectos\\FisioLife\\backend\\tests\\unit\\autenticacion.test.js:26:10)\n    at Test.runInAsyncScope (node:async_hooks:214:14)\n    at Test.run (node:internal/test_runner/test:1047:25)\n    at Test.processPendingSubtests (node:internal/test_runner/test:744:18)\n    at Test.postRun (node:internal/test_runner/test:1173:19)\n    at Test.run (node:internal/test_runner/test:1101:12)\n    at async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)"
+      }
+    },
+    {
+      "nombre": "rechaza Bearer sin token",
+      "archivo": "C:\\Users\\danie\\OneDrive\\Documentos\\Proyectos\\FisioLife\\backend\\tests\\unit\\autenticacion.test.js",
+      "linea": 29,
+      "estado": "aprobada",
+      "duracionMs": 0.8678,
+      "error": null
+    },
+    {
+      "nombre": "rechaza token malformado",
+      "archivo": "C:\\Users\\danie\\OneDrive\\Documentos\\Proyectos\\FisioLife\\backend\\tests\\unit\\autenticacion.test.js",
+      "linea": 35,
+      "estado": "aprobada",
+      "duracionMs": 0.161,
+      "error": null
+    },
+    {
+      "nombre": "rechaza token firmado con otro secreto",
+      "archivo": "C:\\Users\\danie\\OneDrive\\Documentos\\Proyectos\\FisioLife\\backend\\tests\\unit\\autenticacion.test.js",
+      "linea": 40,
+      "estado": "aprobada",
+      "duracionMs": 2.9167,
+      "error": null
+    },
+    {
+      "nombre": "rechaza token expirado",
+      "archivo": "C:\\Users\\danie\\OneDrive\\Documentos\\Proyectos\\FisioLife\\backend\\tests\\unit\\autenticacion.test.js",
+      "linea": 46,
+      "estado": "aprobada",
+      "duracionMs": 0.6455,
+      "error": null
+    },
+    {
+      "nombre": "token válido incorpora usuario y ejecuta next una sola vez",
+      "archivo": "C:\\Users\\danie\\OneDrive\\Documentos\\Proyectos\\FisioLife\\backend\\tests\\unit\\autenticacion.test.js",
+      "linea": 52,
+      "estado": "aprobada",
+      "duracionMs": 0.7569,
+      "error": null
+    },
+    {
+      "nombre": "login exige correo y contraseña sin consultar BD",
+      "archivo": "C:\\Users\\danie\\OneDrive\\Documentos\\Proyectos\\FisioLife\\backend\\tests\\unit\\login.test.js",
+      "linea": 30,
+      "estado": "aprobada",
+      "duracionMs": 1.482,
+      "error": null
+    },
+    {
+      "nombre": "login rechaza correo no registrado",
+      "archivo": "C:\\Users\\danie\\OneDrive\\Documentos\\Proyectos\\FisioLife\\backend\\tests\\unit\\login.test.js",
+      "linea": 39,
+      "estado": "aprobada",
+      "duracionMs": 0.3261,
+      "error": null
+    },
+    {
+      "nombre": "login rechaza contraseña incorrecta sin emitir token",
+      "archivo": "C:\\Users\\danie\\OneDrive\\Documentos\\Proyectos\\FisioLife\\backend\\tests\\unit\\login.test.js",
+      "linea": 45,
+      "estado": "aprobada",
+      "duracionMs": 0.3629,
+      "error": null
+    },
+    {
+      "nombre": "login correcto compara hash y devuelve token sin contraseña",
+      "archivo": "C:\\Users\\danie\\OneDrive\\Documentos\\Proyectos\\FisioLife\\backend\\tests\\unit\\login.test.js",
+      "linea": 52,
+      "estado": "aprobada",
+      "duracionMs": 0.9782,
+      "error": null
+    },
+    {
+      "nombre": "login responde 500 si falla la consulta a BD",
+      "archivo": "C:\\Users\\danie\\OneDrive\\Documentos\\Proyectos\\FisioLife\\backend\\tests\\unit\\login.test.js",
+      "linea": 67,
+      "estado": "aprobada",
+      "duracionMs": 0.7588,
+      "error": null
+    },
+    {
+      "nombre": "login responde 500 si falla la comparación de contraseña",
+      "archivo": "C:\\Users\\danie\\OneDrive\\Documentos\\Proyectos\\FisioLife\\backend\\tests\\unit\\login.test.js",
+      "linea": 74,
+      "estado": "aprobada",
+      "duracionMs": 0.453,
+      "error": null
+    },
+    {
+      "nombre": "id acepta identificador positivo: 1",
+      "archivo": "C:\\Users\\danie\\OneDrive\\Documentos\\Proyectos\\FisioLife\\backend\\tests\\unit\\validacion.test.js",
+      "linea": 6,
+      "estado": "aprobada",
+      "duracionMs": 1.2396,
+      "error": null
+    },
+    {
+      "nombre": "id acepta identificador positivo: 2",
+      "archivo": "C:\\Users\\danie\\OneDrive\\Documentos\\Proyectos\\FisioLife\\backend\\tests\\unit\\validacion.test.js",
+      "linea": 6,
+      "estado": "aprobada",
+      "duracionMs": 0.1297,
+      "error": null
+    },
+    {
+      "nombre": "id acepta identificador positivo: 9007199254740991",
+      "archivo": "C:\\Users\\danie\\OneDrive\\Documentos\\Proyectos\\FisioLife\\backend\\tests\\unit\\validacion.test.js",
+      "linea": 6,
+      "estado": "aprobada",
+      "duracionMs": 0.0967,
+      "error": null
+    },
+    {
+      "nombre": "id rechaza identificador inválido: 0",
+      "archivo": "C:\\Users\\danie\\OneDrive\\Documentos\\Proyectos\\FisioLife\\backend\\tests\\unit\\validacion.test.js",
+      "linea": 9,
+      "estado": "aprobada",
+      "duracionMs": 0.1182,
+      "error": null
+    },
+    {
+      "nombre": "id rechaza identificador inválido: -1",
+      "archivo": "C:\\Users\\danie\\OneDrive\\Documentos\\Proyectos\\FisioLife\\backend\\tests\\unit\\validacion.test.js",
+      "linea": 9,
+      "estado": "aprobada",
+      "duracionMs": 0.1801,
+      "error": null
+    },
+    {
+      "nombre": "id rechaza identificador inválido: 1.5",
+      "archivo": "C:\\Users\\danie\\OneDrive\\Documentos\\Proyectos\\FisioLife\\backend\\tests\\unit\\validacion.test.js",
+      "linea": 9,
+      "estado": "aprobada",
+      "duracionMs": 0.0927,
+      "error": null
+    },
+    {
+      "nombre": "id rechaza identificador inválido: abc",
+      "archivo": "C:\\Users\\danie\\OneDrive\\Documentos\\Proyectos\\FisioLife\\backend\\tests\\unit\\validacion.test.js",
+      "linea": 9,
+      "estado": "aprobada",
+      "duracionMs": 0.1622,
+      "error": null
+    },
+    {
+      "nombre": "id rechaza identificador inválido: ",
+      "archivo": "C:\\Users\\danie\\OneDrive\\Documentos\\Proyectos\\FisioLife\\backend\\tests\\unit\\validacion.test.js",
+      "linea": 9,
+      "estado": "aprobada",
+      "duracionMs": 0.0896,
+      "error": null
+    },
+    {
+      "nombre": "id rechaza identificador inválido: null",
+      "archivo": "C:\\Users\\danie\\OneDrive\\Documentos\\Proyectos\\FisioLife\\backend\\tests\\unit\\validacion.test.js",
+      "linea": 9,
+      "estado": "aprobada",
+      "duracionMs": 0.3128,
+      "error": null
+    },
+    {
+      "nombre": "id rechaza identificador inválido: undefined",
+      "archivo": "C:\\Users\\danie\\OneDrive\\Documentos\\Proyectos\\FisioLife\\backend\\tests\\unit\\validacion.test.js",
+      "linea": 9,
+      "estado": "aprobada",
+      "duracionMs": 0.3243,
+      "error": null
+    },
+    {
+      "nombre": "id rechaza identificador inválido: 9007199254740992",
+      "archivo": "C:\\Users\\danie\\OneDrive\\Documentos\\Proyectos\\FisioLife\\backend\\tests\\unit\\validacion.test.js",
+      "linea": 9,
+      "estado": "aprobada",
+      "duracionMs": 0.1376,
+      "error": null
+    },
+    {
+      "nombre": "integer acepta entero no negativo: 0",
+      "archivo": "C:\\Users\\danie\\OneDrive\\Documentos\\Proyectos\\FisioLife\\backend\\tests\\unit\\validacion.test.js",
+      "linea": 12,
+      "estado": "aprobada",
+      "duracionMs": 0.1244,
+      "error": null
+    },
+    {
+      "nombre": "integer acepta entero no negativo: 5",
+      "archivo": "C:\\Users\\danie\\OneDrive\\Documentos\\Proyectos\\FisioLife\\backend\\tests\\unit\\validacion.test.js",
+      "linea": 12,
+      "estado": "aprobada",
+      "duracionMs": 0.0533,
+      "error": null
+    },
+    {
+      "nombre": "integer acepta entero no negativo: 12",
+      "archivo": "C:\\Users\\danie\\OneDrive\\Documentos\\Proyectos\\FisioLife\\backend\\tests\\unit\\validacion.test.js",
+      "linea": 12,
+      "estado": "aprobada",
+      "duracionMs": 0.7211,
+      "error": null
+    },
+    {
+      "nombre": "integer rechaza valor inválido: -1",
+      "archivo": "C:\\Users\\danie\\OneDrive\\Documentos\\Proyectos\\FisioLife\\backend\\tests\\unit\\validacion.test.js",
+      "linea": 15,
+      "estado": "aprobada",
+      "duracionMs": 0.0866,
+      "error": null
+    },
+    {
+      "nombre": "integer rechaza valor inválido: 1.5",
+      "archivo": "C:\\Users\\danie\\OneDrive\\Documentos\\Proyectos\\FisioLife\\backend\\tests\\unit\\validacion.test.js",
+      "linea": 15,
+      "estado": "aprobada",
+      "duracionMs": 0.0514,
+      "error": null
+    },
+    {
+      "nombre": "integer rechaza valor inválido: ",
+      "archivo": "C:\\Users\\danie\\OneDrive\\Documentos\\Proyectos\\FisioLife\\backend\\tests\\unit\\validacion.test.js",
+      "linea": 15,
+      "estado": "aprobada",
+      "duracionMs": 0.0441,
+      "error": null
+    },
+    {
+      "nombre": "integer rechaza valor inválido: null",
+      "archivo": "C:\\Users\\danie\\OneDrive\\Documentos\\Proyectos\\FisioLife\\backend\\tests\\unit\\validacion.test.js",
+      "linea": 15,
+      "estado": "aprobada",
+      "duracionMs": 0.0415,
+      "error": null
+    },
+    {
+      "nombre": "integer rechaza valor inválido: undefined",
+      "archivo": "C:\\Users\\danie\\OneDrive\\Documentos\\Proyectos\\FisioLife\\backend\\tests\\unit\\validacion.test.js",
+      "linea": 15,
+      "estado": "aprobada",
+      "duracionMs": 0.0426,
+      "error": null
+    },
+    {
+      "nombre": "integer rechaza valor inválido: abc",
+      "archivo": "C:\\Users\\danie\\OneDrive\\Documentos\\Proyectos\\FisioLife\\backend\\tests\\unit\\validacion.test.js",
+      "linea": 15,
+      "estado": "aprobada",
+      "duracionMs": 0.0462,
+      "error": null
+    },
+    {
+      "nombre": "date acepta fecha real: 2024-02-29",
+      "archivo": "C:\\Users\\danie\\OneDrive\\Documentos\\Proyectos\\FisioLife\\backend\\tests\\unit\\validacion.test.js",
+      "linea": 18,
+      "estado": "aprobada",
+      "duracionMs": 1.0725,
+      "error": null
+    },
+    {
+      "nombre": "date acepta fecha real: 2026-10-07",
+      "archivo": "C:\\Users\\danie\\OneDrive\\Documentos\\Proyectos\\FisioLife\\backend\\tests\\unit\\validacion.test.js",
+      "linea": 18,
+      "estado": "aprobada",
+      "duracionMs": 0.1109,
+      "error": null
+    },
+    {
+      "nombre": "date acepta fecha real: 2026-12-31",
+      "archivo": "C:\\Users\\danie\\OneDrive\\Documentos\\Proyectos\\FisioLife\\backend\\tests\\unit\\validacion.test.js",
+      "linea": 18,
+      "estado": "aprobada",
+      "duracionMs": 0.0606,
+      "error": null
+    },
+    {
+      "nombre": "date rechaza fecha inválida: 2026-02-29",
+      "archivo": "C:\\Users\\danie\\OneDrive\\Documentos\\Proyectos\\FisioLife\\backend\\tests\\unit\\validacion.test.js",
+      "linea": 21,
+      "estado": "aprobada",
+      "duracionMs": 0.0863,
+      "error": null
+    },
+    {
+      "nombre": "date rechaza fecha inválida: 2026-02-30",
+      "archivo": "C:\\Users\\danie\\OneDrive\\Documentos\\Proyectos\\FisioLife\\backend\\tests\\unit\\validacion.test.js",
+      "linea": 21,
+      "estado": "aprobada",
+      "duracionMs": 0.0568,
+      "error": null
+    },
+    {
+      "nombre": "date rechaza fecha inválida: 2026-13-01",
+      "archivo": "C:\\Users\\danie\\OneDrive\\Documentos\\Proyectos\\FisioLife\\backend\\tests\\unit\\validacion.test.js",
+      "linea": 21,
+      "estado": "aprobada",
+      "duracionMs": 0.0481,
+      "error": null
+    },
+    {
+      "nombre": "date rechaza fecha inválida: 07/10/2026",
+      "archivo": "C:\\Users\\danie\\OneDrive\\Documentos\\Proyectos\\FisioLife\\backend\\tests\\unit\\validacion.test.js",
+      "linea": 21,
+      "estado": "aprobada",
+      "duracionMs": 0.0455,
+      "error": null
+    },
+    {
+      "nombre": "date rechaza fecha inválida: ",
+      "archivo": "C:\\Users\\danie\\OneDrive\\Documentos\\Proyectos\\FisioLife\\backend\\tests\\unit\\validacion.test.js",
+      "linea": 21,
+      "estado": "aprobada",
+      "duracionMs": 0.0441,
+      "error": null
+    },
+    {
+      "nombre": "date rechaza fecha inválida: null",
+      "archivo": "C:\\Users\\danie\\OneDrive\\Documentos\\Proyectos\\FisioLife\\backend\\tests\\unit\\validacion.test.js",
+      "linea": 21,
+      "estado": "aprobada",
+      "duracionMs": 0.0445,
+      "error": null
+    },
+    {
+      "nombre": "text acepta texto y rechaza espacios y valores no textuales",
+      "archivo": "C:\\Users\\danie\\OneDrive\\Documentos\\Proyectos\\FisioLife\\backend\\tests\\unit\\validacion.test.js",
+      "linea": 23,
+      "estado": "aprobada",
+      "duracionMs": 0.1161,
+      "error": null
+    },
+    {
+      "nombre": "treatment acepta tratamiento completo",
+      "archivo": "C:\\Users\\danie\\OneDrive\\Documentos\\Proyectos\\FisioLife\\backend\\tests\\unit\\validacion.test.js",
+      "linea": 33,
+      "estado": "aprobada",
+      "duracionMs": 0.1343,
+      "error": null
+    },
+    {
+      "nombre": "treatment acepta diagnóstico en lugar de nombre",
+      "archivo": "C:\\Users\\danie\\OneDrive\\Documentos\\Proyectos\\FisioLife\\backend\\tests\\unit\\validacion.test.js",
+      "linea": 34,
+      "estado": "aprobada",
+      "duracionMs": 0.1111,
+      "error": null
+    },
+    {
+      "nombre": "treatment acepta cero sesiones y fechas opcionales vacías",
+      "archivo": "C:\\Users\\danie\\OneDrive\\Documentos\\Proyectos\\FisioLife\\backend\\tests\\unit\\validacion.test.js",
+      "linea": 37,
+      "estado": "aprobada",
+      "duracionMs": 0.0895,
+      "error": null
+    },
+    {
+      "nombre": "treatment acepta estado Pendiente",
+      "archivo": "C:\\Users\\danie\\OneDrive\\Documentos\\Proyectos\\FisioLife\\backend\\tests\\unit\\validacion.test.js",
+      "linea": 41,
+      "estado": "aprobada",
+      "duracionMs": 0.0978,
+      "error": null
+    },
+    {
+      "nombre": "treatment acepta estado En tratamiento",
+      "archivo": "C:\\Users\\danie\\OneDrive\\Documentos\\Proyectos\\FisioLife\\backend\\tests\\unit\\validacion.test.js",
+      "linea": 41,
+      "estado": "aprobada",
+      "duracionMs": 0.1303,
+      "error": null
+    },
+    {
+      "nombre": "treatment acepta estado Finalizado",
+      "archivo": "C:\\Users\\danie\\OneDrive\\Documentos\\Proyectos\\FisioLife\\backend\\tests\\unit\\validacion.test.js",
+      "linea": 41,
+      "estado": "aprobada",
+      "duracionMs": 0.0686,
+      "error": null
+    },
+    {
+      "nombre": "treatment acepta estado Suspendido",
+      "archivo": "C:\\Users\\danie\\OneDrive\\Documentos\\Proyectos\\FisioLife\\backend\\tests\\unit\\validacion.test.js",
+      "linea": 41,
+      "estado": "aprobada",
+      "duracionMs": 0.0565,
+      "error": null
+    },
+    {
+      "nombre": "treatment exige datos obligatorios: {\"paciente_id\":0}",
+      "archivo": "C:\\Users\\danie\\OneDrive\\Documentos\\Proyectos\\FisioLife\\backend\\tests\\unit\\validacion.test.js",
+      "linea": 44,
+      "estado": "aprobada",
+      "duracionMs": 0.0818,
+      "error": null
+    },
+    {
+      "nombre": "treatment exige datos obligatorios: {\"fisioterapeuta_id\":-1}",
+      "archivo": "C:\\Users\\danie\\OneDrive\\Documentos\\Proyectos\\FisioLife\\backend\\tests\\unit\\validacion.test.js",
+      "linea": 44,
+      "estado": "aprobada",
+      "duracionMs": 0.0496,
+      "error": null
+    },
+    {
+      "nombre": "treatment exige datos obligatorios: {\"nombre\":\" \"}",
+      "archivo": "C:\\Users\\danie\\OneDrive\\Documentos\\Proyectos\\FisioLife\\backend\\tests\\unit\\validacion.test.js",
+      "linea": 44,
+      "estado": "aprobada",
+      "duracionMs": 0.0468,
+      "error": null
+    },
+    {
+      "nombre": "treatment rechaza sesiones inválidas: -1",
+      "archivo": "C:\\Users\\danie\\OneDrive\\Documentos\\Proyectos\\FisioLife\\backend\\tests\\unit\\validacion.test.js",
+      "linea": 49,
+      "estado": "aprobada",
+      "duracionMs": 0.09,
+      "error": null
+    },
+    {
+      "nombre": "treatment rechaza sesiones inválidas: 2.5",
+      "archivo": "C:\\Users\\danie\\OneDrive\\Documentos\\Proyectos\\FisioLife\\backend\\tests\\unit\\validacion.test.js",
+      "linea": 49,
+      "estado": "aprobada",
+      "duracionMs": 0.0588,
+      "error": null
+    },
+    {
+      "nombre": "treatment rechaza sesiones inválidas: ",
+      "archivo": "C:\\Users\\danie\\OneDrive\\Documentos\\Proyectos\\FisioLife\\backend\\tests\\unit\\validacion.test.js",
+      "linea": 49,
+      "estado": "aprobada",
+      "duracionMs": 0.0581,
+      "error": null
+    },
+    {
+      "nombre": "treatment rechaza sesiones inválidas: null",
+      "archivo": "C:\\Users\\danie\\OneDrive\\Documentos\\Proyectos\\FisioLife\\backend\\tests\\unit\\validacion.test.js",
+      "linea": 49,
+      "estado": "aprobada",
+      "duracionMs": 0.0656,
+      "error": null
+    },
+    {
+      "nombre": "treatment rechaza fecha inexistente",
+      "archivo": "C:\\Users\\danie\\OneDrive\\Documentos\\Proyectos\\FisioLife\\backend\\tests\\unit\\validacion.test.js",
+      "linea": 53,
+      "estado": "aprobada",
+      "duracionMs": 0.0938,
+      "error": null
+    },
+    {
+      "nombre": "treatment rechaza fecha final anterior al inicio",
+      "archivo": "C:\\Users\\danie\\OneDrive\\Documentos\\Proyectos\\FisioLife\\backend\\tests\\unit\\validacion.test.js",
+      "linea": 56,
+      "estado": "aprobada",
+      "duracionMs": 0.0904,
+      "error": null
+    },
+    {
+      "nombre": "treatment acepta inicio y fin el mismo día",
+      "archivo": "C:\\Users\\danie\\OneDrive\\Documentos\\Proyectos\\FisioLife\\backend\\tests\\unit\\validacion.test.js",
+      "linea": 59,
+      "estado": "aprobada",
+      "duracionMs": 0.0874,
+      "error": null
+    },
+    {
+      "nombre": "treatment rechaza estado desconocido",
+      "archivo": "C:\\Users\\danie\\OneDrive\\Documentos\\Proyectos\\FisioLife\\backend\\tests\\unit\\validacion.test.js",
+      "linea": 62,
+      "estado": "aprobada",
+      "duracionMs": 0.2638,
+      "error": null
+    },
+    {
+      "nombre": "vincula al profesional cuyo correo coincide",
+      "archivo": "C:\\Users\\danie\\OneDrive\\Documentos\\Proyectos\\FisioLife\\backend\\tests\\unit\\vinculacion.test.js",
+      "linea": 5,
+      "estado": "aprobada",
+      "duracionMs": 0.9433,
+      "error": null
+    },
+    {
+      "nombre": "normaliza mayúsculas y espacios del correo en ambos registros",
+      "archivo": "C:\\Users\\danie\\OneDrive\\Documentos\\Proyectos\\FisioLife\\backend\\tests\\unit\\vinculacion.test.js",
+      "linea": 9,
+      "estado": "aprobada",
+      "duracionMs": 0.1343,
+      "error": null
+    },
+    {
+      "nombre": "no vincula por ID si el correo es distinto",
+      "archivo": "C:\\Users\\danie\\OneDrive\\Documentos\\Proyectos\\FisioLife\\backend\\tests\\unit\\vinculacion.test.js",
+      "linea": 13,
+      "estado": "aprobada",
+      "duracionMs": 0.1097,
+      "error": null
+    },
+    {
+      "nombre": "rechaza coincidencias ambiguas después de normalizar",
+      "archivo": "C:\\Users\\danie\\OneDrive\\Documentos\\Proyectos\\FisioLife\\backend\\tests\\unit\\vinculacion.test.js",
+      "linea": 16,
+      "estado": "aprobada",
+      "duracionMs": 0.1107,
+      "error": null
+    },
+    {
+      "nombre": "devuelve null si la lista de profesionales está vacía",
+      "archivo": "C:\\Users\\danie\\OneDrive\\Documentos\\Proyectos\\FisioLife\\backend\\tests\\unit\\vinculacion.test.js",
+      "linea": 21,
+      "estado": "aprobada",
+      "duracionMs": 0.1843,
+      "error": null
+    },
+    {
+      "nombre": "usuario sin correo no se vincula con profesionales sin correo",
+      "archivo": "C:\\Users\\danie\\OneDrive\\Documentos\\Proyectos\\FisioLife\\backend\\tests\\unit\\vinculacion.test.js",
+      "linea": 24,
+      "estado": "aprobada",
+      "duracionMs": 0.153,
+      "error": null
+    },
+    {
+      "nombre": "ignora profesionales sin correo y encuentra la única coincidencia",
+      "archivo": "C:\\Users\\danie\\OneDrive\\Documentos\\Proyectos\\FisioLife\\backend\\tests\\unit\\vinculacion.test.js",
+      "linea": 29,
+      "estado": "aprobada",
+      "duracionMs": 0.1736,
+      "error": null
+    }
+  ]
+}

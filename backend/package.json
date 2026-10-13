@@ -5,7 +5,16 @@
   "main": "server.js",
   "scripts": {
     "dev": "nodemon server.js",
-    "start": "node server.js"
+    "start": "node server.js",
+    "db:migrate": "node scripts/migrate.js",
+    "doctor": "node scripts/doctor.js",
+    "admin:create": "node scripts/create-admin.js",
+    "test": "node --test tests/*.test.js",
+    "test:unit": "node --test tests/unit/*.test.js",
+    "test:coverage": "node --test --experimental-test-coverage tests/unit/*.test.js",
+    "test:regression": "node --test tests/*.test.js",
+    "test:all": "npm run test:unit && npm run test:regression",
+    "test:report": "node scripts/reporte-unitarias.cjs"
   },
   "dependencies": {
     "axios": "^1.17.0",

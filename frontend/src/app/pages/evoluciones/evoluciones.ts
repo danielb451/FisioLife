@@ -1,7 +1,7 @@
 import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { RouterLink } from '@angular/router';
+import { ActivatedRoute } from '@angular/router';
 
 import { EvolucionesService, Evolucion } from '../../services/evoluciones.service';
 import { TratamientosService, Tratamiento } from '../../services/tratamientos.service';
@@ -9,7 +9,7 @@ import { TratamientosService, Tratamiento } from '../../services/tratamientos.se
 @Component({
   selector: 'app-evoluciones',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterLink],
+  imports: [CommonModule, FormsModule],
   templateUrl: './evoluciones.html',
   styleUrl: './evoluciones.css'
 })
@@ -38,6 +38,7 @@ export class EvolucionesComponent implements OnInit {
   };
 
   constructor(
+    private route: ActivatedRoute,
     private evolucionesService: EvolucionesService,
     private tratamientosService: TratamientosService,
     private cdr: ChangeDetectorRef
@@ -54,9 +55,14 @@ export class EvolucionesComponent implements OnInit {
 
     this.tratamientosService.listar().subscribe({
       next: (data: Tratamiento[]) => {
-        console.log('Tratamientos para evoluciones:', data);
+
 
         this.tratamientos = data;
+        const selected=Number(this.route.snapshot.queryParamMap.get('tratamiento'));
+        if (selected && data.some(t=>t.id===selected)) {
+          this.evolucion.tratamiento_id=selected;
+          this.cargarEvoluciones();
+        }
         this.cargandoTratamientos = false;
 
         this.cdr.detectChanges();
@@ -89,16 +95,16 @@ export class EvolucionesComponent implements OnInit {
       .listarPorTratamiento(this.evolucion.tratamiento_id)
       .subscribe({
         next: (data: Evolucion[]) => {
-          console.log('Evoluciones recibidas:', data);
+
 
           this.evoluciones = data;
           this.cargandoEvoluciones = false;
 
           const ultimaSesion = this.obtenerUltimaSesion();
 
-          if (!this.evolucion.numero_sesion || this.evolucion.numero_sesion <= ultimaSesion) {
-            this.evolucion.numero_sesion = ultimaSesion + 1;
-          }
+          const used=new Set(data.map(e=>Number(e.numero_sesion)));
+          let next=1; while(used.has(next)) next++;
+          this.evolucion.numero_sesion=next;
 
           this.cdr.detectChanges();
         },
