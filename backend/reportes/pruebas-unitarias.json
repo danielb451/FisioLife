@@ -1,17 +1,17 @@
 {
   "proyecto": "FisioLife",
-  "fecha": "2026-10-07T21:50:42.673Z",
+  "fecha": "2026-11-18T21:14:25.670Z",
   "node": "v22.23.2",
   "alcance": "Unidades del backend: validaciones, tratamientos, vinculación por correo, middleware JWT y controlador de login. No incluye componentes Angular, BD real ni Ollama real.",
-  "estado": "REVISAR",
+  "estado": "APROBADO",
   "resumen": {
     "total": 68,
-    "aprobadas": 66,
-    "fallidas": 2,
+    "aprobadas": 68,
+    "fallidas": 0,
     "omitidas": 0,
-    "duracionMs": 376
+    "duracionMs": 2749
   },
-  "codigoSalida": 1,
+  "codigoSalida": 0,
   "errorEjecucion": "",
   "diagnosticos": "",
   "pruebas": [
@@ -19,30 +19,24 @@
       "nombre": "rechaza solicitud sin cabecera Authorization",
       "archivo": "C:\\Users\\danie\\OneDrive\\Documentos\\Proyectos\\FisioLife\\backend\\tests\\unit\\autenticacion.test.js",
       "linea": 18,
-      "estado": "fallida",
-      "duracionMs": 1.5114,
-      "error": {
-        "mensaje": "Expected values to be strictly equal:\n\n401 !== 200\n",
-        "detalle": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n401 !== 200\n\n    at TestContext.<anonymous> (C:\\Users\\danie\\OneDrive\\Documentos\\Proyectos\\FisioLife\\backend\\tests\\unit\\autenticacion.test.js:20:10)\n    at Test.runInAsyncScope (node:async_hooks:214:14)\n    at Test.run (node:internal/test_runner/test:1047:25)\n    at Test.start (node:internal/test_runner/test:944:17)\n    at startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)"
-      }
+      "estado": "aprobada",
+      "duracionMs": 2.7456,
+      "error": null
     },
     {
       "nombre": "rechaza esquema distinto de Bearer",
       "archivo": "C:\\Users\\danie\\OneDrive\\Documentos\\Proyectos\\FisioLife\\backend\\tests\\unit\\autenticacion.test.js",
       "linea": 24,
-      "estado": "fallida",
-      "duracionMs": 0.2142,
-      "error": {
-        "mensaje": "Expected values to be strictly equal:\n\n401 !== 200\n",
-        "detalle": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n401 !== 200\n\n    at TestContext.<anonymous> (C:\\Users\\danie\\OneDrive\\Documentos\\Proyectos\\FisioLife\\backend\\tests\\unit\\autenticacion.test.js:26:10)\n    at Test.runInAsyncScope (node:async_hooks:214:14)\n    at Test.run (node:internal/test_runner/test:1047:25)\n    at Test.processPendingSubtests (node:internal/test_runner/test:744:18)\n    at Test.postRun (node:internal/test_runner/test:1173:19)\n    at Test.run (node:internal/test_runner/test:1101:12)\n    at async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)"
-      }
+      "estado": "aprobada",
+      "duracionMs": 0.1905,
+      "error": null
     },
     {
       "nombre": "rechaza Bearer sin token",
       "archivo": "C:\\Users\\danie\\OneDrive\\Documentos\\Proyectos\\FisioLife\\backend\\tests\\unit\\autenticacion.test.js",
       "linea": 29,
       "estado": "aprobada",
-      "duracionMs": 0.8678,
+      "duracionMs": 0.3354,
       "error": null
     },
     {
@@ -50,7 +44,7 @@
       "archivo": "C:\\Users\\danie\\OneDrive\\Documentos\\Proyectos\\FisioLife\\backend\\tests\\unit\\autenticacion.test.js",
       "linea": 35,
       "estado": "aprobada",
-      "duracionMs": 0.161,
+      "duracionMs": 0.1885,
       "error": null
     },
     {
@@ -58,7 +52,7 @@
       "archivo": "C:\\Users\\danie\\OneDrive\\Documentos\\Proyectos\\FisioLife\\backend\\tests\\unit\\autenticacion.test.js",
       "linea": 40,
       "estado": "aprobada",
-      "duracionMs": 2.9167,
+      "duracionMs": 5.3917,
       "error": null
     },
     {
@@ -66,7 +60,7 @@
       "archivo": "C:\\Users\\danie\\OneDrive\\Documentos\\Proyectos\\FisioLife\\backend\\tests\\unit\\autenticacion.test.js",
       "linea": 46,
       "estado": "aprobada",
-      "duracionMs": 0.6455,
+      "duracionMs": 0.6595,
       "error": null
     },
     {
@@ -74,7 +68,7 @@
       "archivo": "C:\\Users\\danie\\OneDrive\\Documentos\\Proyectos\\FisioLife\\backend\\tests\\unit\\autenticacion.test.js",
       "linea": 52,
       "estado": "aprobada",
-      "duracionMs": 0.7569,
+      "duracionMs": 0.9053,
       "error": null
     },
     {
@@ -82,7 +76,7 @@
       "archivo": "C:\\Users\\danie\\OneDrive\\Documentos\\Proyectos\\FisioLife\\backend\\tests\\unit\\login.test.js",
       "linea": 30,
       "estado": "aprobada",
-      "duracionMs": 1.482,
+      "duracionMs": 3.3077,
       "error": null
     },
     {
@@ -90,7 +84,7 @@
       "archivo": "C:\\Users\\danie\\OneDrive\\Documentos\\Proyectos\\FisioLife\\backend\\tests\\unit\\login.test.js",
       "linea": 39,
       "estado": "aprobada",
-      "duracionMs": 0.3261,
+      "duracionMs": 0.3241,
       "error": null
     },
     {
@@ -98,7 +92,7 @@
       "archivo": "C:\\Users\\danie\\OneDrive\\Documentos\\Proyectos\\FisioLife\\backend\\tests\\unit\\login.test.js",
       "linea": 45,
       "estado": "aprobada",
-      "duracionMs": 0.3629,
+      "duracionMs": 0.3633,
       "error": null
     },
     {
@@ -106,7 +100,7 @@
       "archivo": "C:\\Users\\danie\\OneDrive\\Documentos\\Proyectos\\FisioLife\\backend\\tests\\unit\\login.test.js",
       "linea": 52,
       "estado": "aprobada",
-      "duracionMs": 0.9782,
+      "duracionMs": 1.3504,
       "error": null
     },
     {
@@ -114,7 +108,7 @@
       "archivo": "C:\\Users\\danie\\OneDrive\\Documentos\\Proyectos\\FisioLife\\backend\\tests\\unit\\login.test.js",
       "linea": 67,
       "estado": "aprobada",
-      "duracionMs": 0.7588,
+      "duracionMs": 0.8919,
       "error": null
     },
     {
@@ -122,7 +116,7 @@
       "archivo": "C:\\Users\\danie\\OneDrive\\Documentos\\Proyectos\\FisioLife\\backend\\tests\\unit\\login.test.js",
       "linea": 74,
       "estado": "aprobada",
-      "duracionMs": 0.453,
+      "duracionMs": 0.4594,
       "error": null
     },
     {
@@ -130,7 +124,7 @@
       "archivo": "C:\\Users\\danie\\OneDrive\\Documentos\\Proyectos\\FisioLife\\backend\\tests\\unit\\validacion.test.js",
       "linea": 6,
       "estado": "aprobada",
-      "duracionMs": 1.2396,
+      "duracionMs": 1.4336,
       "error": null
     },
     {
@@ -138,7 +132,7 @@
       "archivo": "C:\\Users\\danie\\OneDrive\\Documentos\\Proyectos\\FisioLife\\backend\\tests\\unit\\validacion.test.js",
       "linea": 6,
       "estado": "aprobada",
-      "duracionMs": 0.1297,
+      "duracionMs": 0.1542,
       "error": null
     },
     {
@@ -146,7 +140,7 @@
       "archivo": "C:\\Users\\danie\\OneDrive\\Documentos\\Proyectos\\FisioLife\\backend\\tests\\unit\\validacion.test.js",
       "linea": 6,
       "estado": "aprobada",
-      "duracionMs": 0.0967,
+      "duracionMs": 0.1012,
       "error": null
     },
     {
@@ -154,7 +148,7 @@
       "archivo": "C:\\Users\\danie\\OneDrive\\Documentos\\Proyectos\\FisioLife\\backend\\tests\\unit\\validacion.test.js",
       "linea": 9,
       "estado": "aprobada",
-      "duracionMs": 0.1182,
+      "duracionMs": 0.1282,
       "error": null
     },
     {
@@ -162,7 +156,7 @@
       "archivo": "C:\\Users\\danie\\OneDrive\\Documentos\\Proyectos\\FisioLife\\backend\\tests\\unit\\validacion.test.js",
       "linea": 9,
       "estado": "aprobada",
-      "duracionMs": 0.1801,
+      "duracionMs": 0.1991,
       "error": null
     },
     {
@@ -170,7 +164,7 @@
       "archivo": "C:\\Users\\danie\\OneDrive\\Documentos\\Proyectos\\FisioLife\\backend\\tests\\unit\\validacion.test.js",
       "linea": 9,
       "estado": "aprobada",
-      "duracionMs": 0.0927,
+      "duracionMs": 0.1015,
       "error": null
     },
     {
@@ -178,7 +172,7 @@
       "archivo": "C:\\Users\\danie\\OneDrive\\Documentos\\Proyectos\\FisioLife\\backend\\tests\\unit\\validacion.test.js",
       "linea": 9,
       "estado": "aprobada",
-      "duracionMs": 0.1622,
+      "duracionMs": 0.2156,
       "error": null
     },
     {
@@ -186,7 +180,7 @@
       "archivo": "C:\\Users\\danie\\OneDrive\\Documentos\\Proyectos\\FisioLife\\backend\\tests\\unit\\validacion.test.js",
       "linea": 9,
       "estado": "aprobada",
-      "duracionMs": 0.0896,
+      "duracionMs": 0.0937,
       "error": null
     },
     {
@@ -194,7 +188,7 @@
       "archivo": "C:\\Users\\danie\\OneDrive\\Documentos\\Proyectos\\FisioLife\\backend\\tests\\unit\\validacion.test.js",
       "linea": 9,
       "estado": "aprobada",
-      "duracionMs": 0.3128,
+      "duracionMs": 0.3774,
       "error": null
     },
     {
@@ -202,7 +196,7 @@
       "archivo": "C:\\Users\\danie\\OneDrive\\Documentos\\Proyectos\\FisioLife\\backend\\tests\\unit\\validacion.test.js",
       "linea": 9,
       "estado": "aprobada",
-      "duracionMs": 0.3243,
+      "duracionMs": 0.351,
       "error": null
     },
     {
@@ -210,7 +204,7 @@
       "archivo": "C:\\Users\\danie\\OneDrive\\Documentos\\Proyectos\\FisioLife\\backend\\tests\\unit\\validacion.test.js",
       "linea": 9,
       "estado": "aprobada",
-      "duracionMs": 0.1376,
+      "duracionMs": 0.1548,
       "error": null
     },
     {
@@ -218,7 +212,7 @@
       "archivo": "C:\\Users\\danie\\OneDrive\\Documentos\\Proyectos\\FisioLife\\backend\\tests\\unit\\validacion.test.js",
       "linea": 12,
       "estado": "aprobada",
-      "duracionMs": 0.1244,
+      "duracionMs": 0.1728,
       "error": null
     },
     {
@@ -226,7 +220,7 @@
       "archivo": "C:\\Users\\danie\\OneDrive\\Documentos\\Proyectos\\FisioLife\\backend\\tests\\unit\\validacion.test.js",
       "linea": 12,
       "estado": "aprobada",
-      "duracionMs": 0.0533,
+      "duracionMs": 0.0699,
       "error": null
     },
     {
@@ -234,7 +228,7 @@
       "archivo": "C:\\Users\\danie\\OneDrive\\Documentos\\Proyectos\\FisioLife\\backend\\tests\\unit\\validacion.test.js",
       "linea": 12,
       "estado": "aprobada",
-      "duracionMs": 0.7211,
+      "duracionMs": 1.0951,
       "error": null
     },
     {
@@ -242,7 +236,7 @@
       "archivo": "C:\\Users\\danie\\OneDrive\\Documentos\\Proyectos\\FisioLife\\backend\\tests\\unit\\validacion.test.js",
       "linea": 15,
       "estado": "aprobada",
-      "duracionMs": 0.0866,
+      "duracionMs": 0.0927,
       "error": null
     },
     {
@@ -250,7 +244,7 @@
       "archivo": "C:\\Users\\danie\\OneDrive\\Documentos\\Proyectos\\FisioLife\\backend\\tests\\unit\\validacion.test.js",
       "linea": 15,
       "estado": "aprobada",
-      "duracionMs": 0.0514,
+      "duracionMs": 0.0697,
       "error": null
     },
     {
@@ -258,7 +252,7 @@
       "archivo": "C:\\Users\\danie\\OneDrive\\Documentos\\Proyectos\\FisioLife\\backend\\tests\\unit\\validacion.test.js",
       "linea": 15,
       "estado": "aprobada",
-      "duracionMs": 0.0441,
+      "duracionMs": 0.0764,
       "error": null
     },
     {
@@ -266,7 +260,7 @@
       "archivo": "C:\\Users\\danie\\OneDrive\\Documentos\\Proyectos\\FisioLife\\backend\\tests\\unit\\validacion.test.js",
       "linea": 15,
       "estado": "aprobada",
-      "duracionMs": 0.0415,
+      "duracionMs": 0.105,
       "error": null
     },
     {
@@ -274,7 +268,7 @@
       "archivo": "C:\\Users\\danie\\OneDrive\\Documentos\\Proyectos\\FisioLife\\backend\\tests\\unit\\validacion.test.js",
       "linea": 15,
       "estado": "aprobada",
-      "duracionMs": 0.0426,
+      "duracionMs": 0.0662,
       "error": null
     },
     {
@@ -282,7 +276,7 @@
       "archivo": "C:\\Users\\danie\\OneDrive\\Documentos\\Proyectos\\FisioLife\\backend\\tests\\unit\\validacion.test.js",
       "linea": 15,
       "estado": "aprobada",
-      "duracionMs": 0.0462,
+      "duracionMs": 0.0816,
       "error": null
     },
     {
@@ -290,7 +284,7 @@
       "archivo": "C:\\Users\\danie\\OneDrive\\Documentos\\Proyectos\\FisioLife\\backend\\tests\\unit\\validacion.test.js",
       "linea": 18,
       "estado": "aprobada",
-      "duracionMs": 1.0725,
+      "duracionMs": 1.7042,
       "error": null
     },
     {
@@ -298,7 +292,7 @@
       "archivo": "C:\\Users\\danie\\OneDrive\\Documentos\\Proyectos\\FisioLife\\backend\\tests\\unit\\validacion.test.js",
       "linea": 18,
       "estado": "aprobada",
-      "duracionMs": 0.1109,
+      "duracionMs": 0.1362,
       "error": null
     },
     {
@@ -306,7 +300,7 @@
       "archivo": "C:\\Users\\danie\\OneDrive\\Documentos\\Proyectos\\FisioLife\\backend\\tests\\unit\\validacion.test.js",
       "linea": 18,
       "estado": "aprobada",
-      "duracionMs": 0.0606,
+      "duracionMs": 0.0644,
       "error": null
     },
     {
@@ -314,7 +308,7 @@
       "archivo": "C:\\Users\\danie\\OneDrive\\Documentos\\Proyectos\\FisioLife\\backend\\tests\\unit\\validacion.test.js",
       "linea": 21,
       "estado": "aprobada",
-      "duracionMs": 0.0863,
+      "duracionMs": 0.0992,
       "error": null
     },
     {
@@ -322,7 +316,7 @@
       "archivo": "C:\\Users\\danie\\OneDrive\\Documentos\\Proyectos\\FisioLife\\backend\\tests\\unit\\validacion.test.js",
       "linea": 21,
       "estado": "aprobada",
-      "duracionMs": 0.0568,
+      "duracionMs": 0.0691,
       "error": null
     },
     {
@@ -330,7 +324,7 @@
       "archivo": "C:\\Users\\danie\\OneDrive\\Documentos\\Proyectos\\FisioLife\\backend\\tests\\unit\\validacion.test.js",
       "linea": 21,
       "estado": "aprobada",
-      "duracionMs": 0.0481,
+      "duracionMs": 0.0596,
       "error": null
     },
     {
@@ -338,7 +332,7 @@
       "archivo": "C:\\Users\\danie\\OneDrive\\Documentos\\Proyectos\\FisioLife\\backend\\tests\\unit\\validacion.test.js",
       "linea": 21,
       "estado": "aprobada",
-      "duracionMs": 0.0455,
+      "duracionMs": 0.0456,
       "error": null
     },
     {
@@ -346,7 +340,7 @@
       "archivo": "C:\\Users\\danie\\OneDrive\\Documentos\\Proyectos\\FisioLife\\backend\\tests\\unit\\validacion.test.js",
       "linea": 21,
       "estado": "aprobada",
-      "duracionMs": 0.0441,
+      "duracionMs": 0.0476,
       "error": null
     },
     {
@@ -354,7 +348,7 @@
       "archivo": "C:\\Users\\danie\\OneDrive\\Documentos\\Proyectos\\FisioLife\\backend\\tests\\unit\\validacion.test.js",
       "linea": 21,
       "estado": "aprobada",
-      "duracionMs": 0.0445,
+      "duracionMs": 0.0441,
       "error": null
     },
     {
@@ -362,7 +356,7 @@
       "archivo": "C:\\Users\\danie\\OneDrive\\Documentos\\Proyectos\\FisioLife\\backend\\tests\\unit\\validacion.test.js",
       "linea": 23,
       "estado": "aprobada",
-      "duracionMs": 0.1161,
+      "duracionMs": 0.1248,
       "error": null
     },
     {
@@ -370,7 +364,7 @@
       "archivo": "C:\\Users\\danie\\OneDrive\\Documentos\\Proyectos\\FisioLife\\backend\\tests\\unit\\validacion.test.js",
       "linea": 33,
       "estado": "aprobada",
-      "duracionMs": 0.1343,
+      "duracionMs": 0.1588,
       "error": null
     },
     {
@@ -378,7 +372,7 @@
       "archivo": "C:\\Users\\danie\\OneDrive\\Documentos\\Proyectos\\FisioLife\\backend\\tests\\unit\\validacion.test.js",
       "linea": 34,
       "estado": "aprobada",
-      "duracionMs": 0.1111,
+      "duracionMs": 0.1145,
       "error": null
     },
     {
@@ -386,7 +380,7 @@
       "archivo": "C:\\Users\\danie\\OneDrive\\Documentos\\Proyectos\\FisioLife\\backend\\tests\\unit\\validacion.test.js",
       "linea": 37,
       "estado": "aprobada",
-      "duracionMs": 0.0895,
+      "duracionMs": 0.1495,
       "error": null
     },
     {
@@ -394,7 +388,7 @@
       "archivo": "C:\\Users\\danie\\OneDrive\\Documentos\\Proyectos\\FisioLife\\backend\\tests\\unit\\validacion.test.js",
       "linea": 41,
       "estado": "aprobada",
-      "duracionMs": 0.0978,
+      "duracionMs": 0.12,
       "error": null
     },
     {
@@ -402,7 +396,7 @@
       "archivo": "C:\\Users\\danie\\OneDrive\\Documentos\\Proyectos\\FisioLife\\backend\\tests\\unit\\validacion.test.js",
       "linea": 41,
       "estado": "aprobada",
-      "duracionMs": 0.1303,
+      "duracionMs": 0.15,
       "error": null
     },
     {
@@ -410,7 +404,7 @@
       "archivo": "C:\\Users\\danie\\OneDrive\\Documentos\\Proyectos\\FisioLife\\backend\\tests\\unit\\validacion.test.js",
       "linea": 41,
       "estado": "aprobada",
-      "duracionMs": 0.0686,
+      "duracionMs": 0.1264,
       "error": null
     },
     {
@@ -418,7 +412,7 @@
       "archivo": "C:\\Users\\danie\\OneDrive\\Documentos\\Proyectos\\FisioLife\\backend\\tests\\unit\\validacion.test.js",
       "linea": 41,
       "estado": "aprobada",
-      "duracionMs": 0.0565,
+      "duracionMs": 0.0825,
       "error": null
     },
     {
@@ -426,7 +420,7 @@
       "archivo": "C:\\Users\\danie\\OneDrive\\Documentos\\Proyectos\\FisioLife\\backend\\tests\\unit\\validacion.test.js",
       "linea": 44,
       "estado": "aprobada",
-      "duracionMs": 0.0818,
+      "duracionMs": 0.1536,
       "error": null
     },
     {
@@ -434,7 +428,7 @@
       "archivo": "C:\\Users\\danie\\OneDrive\\Documentos\\Proyectos\\FisioLife\\backend\\tests\\unit\\validacion.test.js",
       "linea": 44,
       "estado": "aprobada",
-      "duracionMs": 0.0496,
+      "duracionMs": 0.0576,
       "error": null
     },
     {
@@ -442,7 +436,7 @@
       "archivo": "C:\\Users\\danie\\OneDrive\\Documentos\\Proyectos\\FisioLife\\backend\\tests\\unit\\validacion.test.js",
       "linea": 44,
       "estado": "aprobada",
-      "duracionMs": 0.0468,
+      "duracionMs": 0.0535,
       "error": null
     },
     {
@@ -450,7 +444,7 @@
       "archivo": "C:\\Users\\danie\\OneDrive\\Documentos\\Proyectos\\FisioLife\\backend\\tests\\unit\\validacion.test.js",
       "linea": 49,
       "estado": "aprobada",
-      "duracionMs": 0.09,
+      "duracionMs": 0.1066,
       "error": null
     },
     {
@@ -458,7 +452,7 @@
       "archivo": "C:\\Users\\danie\\OneDrive\\Documentos\\Proyectos\\FisioLife\\backend\\tests\\unit\\validacion.test.js",
       "linea": 49,
       "estado": "aprobada",
-      "duracionMs": 0.0588,
+      "duracionMs": 0.0782,
       "error": null
     },
     {
@@ -466,7 +460,7 @@
       "archivo": "C:\\Users\\danie\\OneDrive\\Documentos\\Proyectos\\FisioLife\\backend\\tests\\unit\\validacion.test.js",
       "linea": 49,
       "estado": "aprobada",
-      "duracionMs": 0.0581,
+      "duracionMs": 0.0687,
       "error": null
     },
     {
@@ -474,7 +468,7 @@
       "archivo": "C:\\Users\\danie\\OneDrive\\Documentos\\Proyectos\\FisioLife\\backend\\tests\\unit\\validacion.test.js",
       "linea": 49,
       "estado": "aprobada",
-      "duracionMs": 0.0656,
+      "duracionMs": 0.1149,
       "error": null
     },
     {
@@ -482,7 +476,7 @@
       "archivo": "C:\\Users\\danie\\OneDrive\\Documentos\\Proyectos\\FisioLife\\backend\\tests\\unit\\validacion.test.js",
       "linea": 53,
       "estado": "aprobada",
-      "duracionMs": 0.0938,
+      "duracionMs": 0.1122,
       "error": null
     },
     {
@@ -490,7 +484,7 @@
       "archivo": "C:\\Users\\danie\\OneDrive\\Documentos\\Proyectos\\FisioLife\\backend\\tests\\unit\\validacion.test.js",
       "linea": 56,
       "estado": "aprobada",
-      "duracionMs": 0.0904,
+      "duracionMs": 0.1135,
       "error": null
     },
     {
@@ -498,7 +492,7 @@
       "archivo": "C:\\Users\\danie\\OneDrive\\Documentos\\Proyectos\\FisioLife\\backend\\tests\\unit\\validacion.test.js",
       "linea": 59,
       "estado": "aprobada",
-      "duracionMs": 0.0874,
+      "duracionMs": 0.1086,
       "error": null
     },
     {
@@ -506,7 +500,7 @@
       "archivo": "C:\\Users\\danie\\OneDrive\\Documentos\\Proyectos\\FisioLife\\backend\\tests\\unit\\validacion.test.js",
       "linea": 62,
       "estado": "aprobada",
-      "duracionMs": 0.2638,
+      "duracionMs": 0.358,
       "error": null
     },
     {
@@ -514,7 +508,7 @@
       "archivo": "C:\\Users\\danie\\OneDrive\\Documentos\\Proyectos\\FisioLife\\backend\\tests\\unit\\vinculacion.test.js",
       "linea": 5,
       "estado": "aprobada",
-      "duracionMs": 0.9433,
+      "duracionMs": 1.6807,
       "error": null
     },
     {
@@ -522,7 +516,7 @@
       "archivo": "C:\\Users\\danie\\OneDrive\\Documentos\\Proyectos\\FisioLife\\backend\\tests\\unit\\vinculacion.test.js",
       "linea": 9,
       "estado": "aprobada",
-      "duracionMs": 0.1343,
+      "duracionMs": 0.272,
       "error": null
     },
     {
@@ -530,7 +524,7 @@
       "archivo": "C:\\Users\\danie\\OneDrive\\Documentos\\Proyectos\\FisioLife\\backend\\tests\\unit\\vinculacion.test.js",
       "linea": 13,
       "estado": "aprobada",
-      "duracionMs": 0.1097,
+      "duracionMs": 0.1519,
       "error": null
     },
     {
@@ -538,7 +532,7 @@
       "archivo": "C:\\Users\\danie\\OneDrive\\Documentos\\Proyectos\\FisioLife\\backend\\tests\\unit\\vinculacion.test.js",
       "linea": 16,
       "estado": "aprobada",
-      "duracionMs": 0.1107,
+      "duracionMs": 0.1531,
       "error": null
     },
     {
@@ -546,7 +540,7 @@
       "archivo": "C:\\Users\\danie\\OneDrive\\Documentos\\Proyectos\\FisioLife\\backend\\tests\\unit\\vinculacion.test.js",
       "linea": 21,
       "estado": "aprobada",
-      "duracionMs": 0.1843,
+      "duracionMs": 0.3048,
       "error": null
     },
     {
@@ -554,7 +548,7 @@
       "archivo": "C:\\Users\\danie\\OneDrive\\Documentos\\Proyectos\\FisioLife\\backend\\tests\\unit\\vinculacion.test.js",
       "linea": 24,
       "estado": "aprobada",
-      "duracionMs": 0.153,
+      "duracionMs": 0.1933,
       "error": null
     },
     {
@@ -562,7 +556,7 @@
       "archivo": "C:\\Users\\danie\\OneDrive\\Documentos\\Proyectos\\FisioLife\\backend\\tests\\unit\\vinculacion.test.js",
       "linea": 29,
       "estado": "aprobada",
-      "duracionMs": 0.1736,
+      "duracionMs": 0.2576,
       "error": null
     }
   ]

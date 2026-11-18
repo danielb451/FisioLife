@@ -1,29 +1,9 @@
-REVISAR
-Fecha: 2026-10-07T21:50:42.673Z
-Total: 68; aprobadas: 66; fallidas: 2; omitidas/pendientes: 0
+APROBADO
+Fecha: 2026-11-18T21:14:25.670Z
+Total: 68; aprobadas: 68; fallidas: 0; omitidas/pendientes: 0
 
-[FALLIDA] rechaza solicitud sin cabecera Authorization
-AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
-
-401 !== 200
-
-    at TestContext.<anonymous> (C:\Users\danie\OneDrive\Documentos\Proyectos\FisioLife\backend\tests\unit\autenticacion.test.js:20:10)
-    at Test.runInAsyncScope (node:async_hooks:214:14)
-    at Test.run (node:internal/test_runner/test:1047:25)
-    at Test.start (node:internal/test_runner/test:944:17)
-    at startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
-[FALLIDA] rechaza esquema distinto de Bearer
-AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
-
-401 !== 200
-
-    at TestContext.<anonymous> (C:\Users\danie\OneDrive\Documentos\Proyectos\FisioLife\backend\tests\unit\autenticacion.test.js:26:10)
-    at Test.runInAsyncScope (node:async_hooks:214:14)
-    at Test.run (node:internal/test_runner/test:1047:25)
-    at Test.processPendingSubtests (node:internal/test_runner/test:744:18)
-    at Test.postRun (node:internal/test_runner/test:1173:19)
-    at Test.run (node:internal/test_runner/test:1101:12)
-    at async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+[APROBADA] rechaza solicitud sin cabecera Authorization
+[APROBADA] rechaza esquema distinto de Bearer
 [APROBADA] rechaza Bearer sin token
 [APROBADA] rechaza token malformado
 [APROBADA] rechaza token firmado con otro secreto

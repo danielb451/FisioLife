@@ -60,23 +60,28 @@ app.get('/api/test-db', async (req, res) => {
 // Dashboard
 app.get('/api/dashboard', async (req, res) => {
   try {
+    const isFisio = req.usuario.rol === 'fisioterapeuta';
+    const professionalFilter = isFisio
+      ? ` AND fisioterapeuta_id = (SELECT id FROM fisioterapeutas WHERE LOWER(email)=LOWER(?) AND activo=1 LIMIT 1)`
+      : '';
+    const professionalParam = isFisio ? [req.usuario.email] : [];
+
     const [[pacientes]] = await pool.query(`
-      SELECT COUNT(*) AS total 
-      FROM pacientes 
-      WHERE estado = 1
-    `);
+      SELECT COUNT(DISTINCT paciente_id) AS total FROM citas
+      WHERE activo=1 AND paciente_id IS NOT NULL ${professionalFilter}
+    `, professionalParam);
 
     const [[citasHoy]] = await pool.query(`
       SELECT COUNT(*) AS total 
       FROM citas 
       WHERE fecha = CURDATE()
-      AND activo = 1 AND estado <> 'Cancelada'
-    `);
+      AND activo = 1 AND estado <> 'Cancelada' ${professionalFilter}
+    `, professionalParam);
 
     const [[tratamientos]] = await pool.query(`
       SELECT COUNT(*) AS total 
-      FROM tratamientos WHERE activo = 1 AND estado IN ('Pendiente','En tratamiento')
-    `);
+      FROM tratamientos WHERE activo = 1 AND estado IN ('Pendiente','En tratamiento') ${professionalFilter}
+    `, professionalParam);
 
     const [[usuarios]] = await pool.query(`
       SELECT COUNT(*) AS total 
@@ -85,7 +90,7 @@ app.get('/api/dashboard', async (req, res) => {
     `);
 
     res.json({
-      pacientes: pacientes.total || 0,
+      pacientes: isFisio ? (pacientes.total || 0) : (await contarPacientesActivos()),
       citasHoy: citasHoy.total || 0,
       tratamientos: tratamientos.total || 0,
       usuarios: usuarios.total || 0
@@ -99,6 +104,11 @@ app.get('/api/dashboard', async (req, res) => {
     });
   }
 });
+
+async function contarPacientesActivos() {
+  const [[row]] = await pool.query('SELECT COUNT(*) AS total FROM pacientes WHERE estado=1');
+  return row.total || 0;
+}
 
 app.use('/api/pacientes', pacientesRoutes);
 app.use('/api/citas', citasRoutes);

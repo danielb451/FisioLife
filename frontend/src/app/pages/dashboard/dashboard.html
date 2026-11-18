@@ -1,4 +1,9 @@
 <div class="dashboard-page">
+  <section class="panel" *ngIf="esFisioterapeuta">
+    <div class="panel-title"><h2>Panel profesional</h2><span class="muted">Tu jornada clínica</span></div>
+    <p class="muted">Consulta tus citas, tratamientos y registra la evolución de tus pacientes.</p>
+    <div class="buttons"><a class="button-link" routerLink="/citas">Mis citas</a><a class="button-link" routerLink="/tratamientos">Mis tratamientos</a><a class="button-link" routerLink="/evoluciones">Registrar evolución</a></div>
+  </section>
   <header class="page-header"><div><span class="eyebrow">TU ESPACIO DE TRABAJO</span><h1>Resumen de la clínica</h1><p>{{fechaActual | date:'dd/MM/yyyy'}}</p></div><a class="btn-primary" routerLink="/pacientes">+ Nuevo paciente</a></header>
   <div class="alert error" *ngIf="error" role="alert">{{error}} <button (click)="cargarDashboard()">Reintentar</button></div>
   <section class="welcome-panel"><div><span class="welcome-kicker">PELVI CENTER</span><h2>Hola, {{usuario?.nombre?.split(' ')?.[0] || 'equipo'}}.</h2><p>Todo listo para una nueva jornada de atención.</p><a routerLink="/citas">Abrir agenda <span>↗</span></a></div><div class="welcome-art" aria-hidden="true"><i></i><b></b><em></em></div></section>

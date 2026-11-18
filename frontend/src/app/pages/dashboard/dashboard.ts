@@ -31,6 +31,10 @@ export class DashboardComponent implements OnInit {
 
   fechaActual = new Date();
 
+  get esFisioterapeuta(): boolean {
+    return this.usuario?.rol === 'fisioterapeuta';
+  }
+
   modulos = [
     {
       titulo: 'Pacientes',
