@@ -1,5 +1,5 @@
 APROBADO
-Fecha: 2026-11-18T21:14:25.670Z
+Fecha: 2026-12-09T21:59:51.504Z
 Total: 68; aprobadas: 68; fallidas: 0; omitidas/pendientes: 0
 
 [APROBADA] rechaza solicitud sin cabecera Authorization

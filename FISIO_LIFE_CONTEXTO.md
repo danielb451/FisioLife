@@ -53,7 +53,7 @@ El análisis del dump encontró 7 usuarios, 14 pacientes, 3 fisioterapeutas, 8 e
 
 El dump relacionaba fisioterapeuta_id de citas y tratamientos con usuarios. La aplicación utiliza identidades de la tabla fisioterapeutas. Coincidir por número de ID asignaría personas equivocadas. La migración identifica por correo exacto normalizado, exige una coincidencia única y conserva el ID original.
 
-En este dump: usuario 2 → profesional 1; usuario 3 → profesional 2; usuario 4 → profesional 3. No se incluyen correos ni datos identificativos aquí. Las correspondencias no se fijan como constantes: se calculan desde la base.
+En este dump: usuario 2 → profesional 1; usuario 3 → profesional 2; usuario 4 → profesional 3. No se incluyen correos ni datos identificativos aquí. Las correspondenciaaaaas no se fijan como constantes: se calculan desde la base.
 
 ## Migración
 Comando: `cd backend` y `npm run db:migrate`.
